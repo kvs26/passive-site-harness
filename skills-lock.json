@@ -150,35 +150,11 @@
       "computedHash": "325408c3843e4a9d148a439fa665a0722d1248e23da8ef84646c9647ff4b3f88",
       "installMode": "copy"
     },
-    "pinterest-pin-design": {
-      "source": "social-media-skills/skills",
-      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
-      "sourceType": "github",
-      "skillPath": "skills/pinterest-pin-design/SKILL.md",
-      "computedHash": "b361e42eba5b468644b65c4002e00778fb4f493fb9c2f4f71055572079618b04",
-      "installMode": "copy"
-    },
-    "pinterest-seo": {
-      "source": "social-media-skills/skills",
-      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
-      "sourceType": "github",
-      "skillPath": "skills/pinterest-seo/SKILL.md",
-      "computedHash": "20cc19aba7a308444877ab620c36f4c80346b45e3f0093a95cebffcca184e416",
-      "installMode": "copy"
-    },
     "prototype": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/prototype/SKILL.md",
       "computedHash": "7a9a5d8de49c282d5115ea94b07699aa51c70574f4cf72286aa1fa0f756e9305"
-    },
-    "quote-cards-and-text-graphics": {
-      "source": "social-media-skills/skills",
-      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
-      "sourceType": "github",
-      "skillPath": "skills/quote-cards-and-text-graphics/SKILL.md",
-      "computedHash": "1054bba3f8a7cf43cb0ded90b686481f26d256bb9946900905e9e897de27b857",
-      "installMode": "copy"
     },
     "reels-script": {
       "source": "social-media-skills/skills",
