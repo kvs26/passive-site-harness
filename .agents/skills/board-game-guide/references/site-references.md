@@ -16,7 +16,7 @@ The existing expansion-buying tool and the paid guide are different products. Do
 | `<site>/src/lib/site.config.mjs`, `src/styles/tokens.css`, `src/styles/base.css`, `public/logo.png`, `public/fonts/` | Brand name (`https://whichexpansion.com`), palette, type. Check font/asset licences before embedding. The default guide template uses system fonts; set `accent` in `guide.json` from the site palette if a branded look is wanted. |
 | `<site>/social/style-kit/kit.json`, `README.md` | Visual direction. Adapt for long-form pages; social-slide layouts are not page layouts. |
 | `pipeline/board-games/ideas/board-game-expansion-buyers-guide/prd.md` | Historical site scope; it deferred paid PDFs/backend. Guide production is authorised, checkout/backend is not. |
-| `.agents/skills/social-studio/` (`SKILL.md`, `package.json`, `render.mjs`) | Reference only. Its renderer outputs fixed-size PNGs via Playwright and a fake-origin static server; it is not a PDF renderer. This skill reuses the idea (Chromium from HTML) with its own `scripts/build.mjs`. |
+| `.agents/skills/social-studio-insta/` (`SKILL.md`, `package.json`, `render.mjs`) | Reference only. Its renderer outputs fixed-size PNGs via Playwright and a fake-origin static server; it is not a PDF renderer. This skill reuses the idea (Chromium from HTML) with its own `scripts/build.mjs`. |
 | `.scratch/board-game-guides-v1/` (`map.md`, `issues/01`, `issues/02`) | Settled product, structure and research decisions this skill encodes. |
 
 Live site: https://whichexpansion.com/ (e.g. `/catan/expansions/`).

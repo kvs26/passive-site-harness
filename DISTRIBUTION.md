@@ -23,7 +23,7 @@ free, without ads.
 
 Say **"run /spread-site on `sites/<slug>/`"** once a site is live. It works through channels one at
 a time — Reddit/forums, directories, Q&A sites, YouTube comments — and drops a short
-checklist per channel at `sites/<slug>/distribution/`. (Pinterest and Instagram are handled by `/social-studio` — say "run /social-studio on `sites/<slug>/`" for a style kit and 2-week batches of pins and posts, saved at `sites/<slug>/social/`; same rules: you post, free only, real facts only.) Open a file, copy the draft, post it, done.
+checklist per channel at `sites/<slug>/distribution/`. (Instagram is handled by `/social-studio-insta` — say "run /social-studio-insta on `sites/<slug>/`" for weekly batches of carousels and voiced reels, saved at `sites/<slug>/social/`; Pinterest is not covered for now; same rules: you post, free only, real facts only.) Open a file, copy the draft, post it, done.
 
 ## Rules that never change
 

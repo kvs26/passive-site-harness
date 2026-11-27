@@ -42,7 +42,7 @@ first. Suggested order (skip any that don't fit the niche):
 4. **Q&A / answer sites** (Quora, a relevant Stack Exchange)
 5. **YouTube comments** (text only — no video production)
 
-Pinterest and Instagram are handled by `/social-studio`, not this skill.
+Instagram is handled by `/social-studio-insta`, not this skill. Pinterest is not covered for now.
 
 For each channel:
 

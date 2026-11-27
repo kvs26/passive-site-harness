@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Shared social-studio renderer. Usage: node render.mjs <batch-dir> [--only <slug>] [--no-lint]
+// Shared social-studio-insta renderer (Instagram only). Usage: node render.mjs <batch-dir> [--only <slug>] [--no-lint]
 // See README.md in this folder for the batch layout, slide HTML contract and design lint.
 // Design lint (on by default; --no-lint for legacy batches): hook headline present, <=8 words, big enough;
-// no visible text below the floor; word budget; Pinterest bottom-right clearance. Batch checks: sameness + feed simulation.
+// no visible text below the floor; word budget. Batch checks: sameness + grid preview (carousels and reels).
 import { chromium } from 'playwright';
 import { readFile, readdir, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const SKILL = path.dirname(fileURLToPath(import.meta.url));
 const ORIGIN = 'http://studio.local';
-const SIZES = { pinterest: [1000, 1500], instagram: [1080, 1440] };
+const SIZES = { instagram: [1080, 1440] };
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
@@ -26,10 +26,10 @@ if (!batchArg) { console.error('usage: node render.mjs <batch-dir> [--only <slug
 // Design-lint limits (see SKILL.md > Design rules). Hook = the element marked data-hook.
 const LIMITS = {
   hookMaxWords: 8,
-  hookMinPx: { pinterest: 110, instagram: 100 },
+  hookMinPx: 100,           // cover hook font size
   textFloorPx: 26,          // any visible text smaller than this fails unless inside [data-fine]
-  wordBudget: { cover: 18, body: 45 },   // visible words per slide; cover = pin or first IG slide
-  brZone: { w: 0.2, h: 0.1 },            // Pinterest bottom-right clearance (share of width/height)
+  wordBudget: { cover: 18, body: 45 },   // visible words per slide; cover = first slide
+  coverBucketMax: 2,        // sameness: max covers sharing one dominant-colour bucket
 };
 const BATCH = path.resolve(batchArg);
 const KIT = path.resolve(BATCH, '..', '..', 'style-kit');   // sites/<slug>/social/style-kit
@@ -37,7 +37,6 @@ const KIT = path.resolve(BATCH, '..', '..', 'style-kit');   // sites/<slug>/soci
 const exists = p => stat(p).then(() => true, () => false);
 
 // ---- discover posts -------------------------------------------------------
-// pinterest/<slug>.html            -> pinterest/<slug>.png
 // instagram/<slug>.html            -> instagram/<slug>.png          (single)
 // instagram/<slug>/slide-NN.html   -> instagram/<slug>/slide-NN.png (carousel)
 async function discover() {
@@ -121,18 +120,18 @@ async function renderOne(ctx, job) {
     if (info.overflow[0] > W || info.overflow[1] > H) problems.push(`content overflows ${W}x${H}: ${info.overflow.join('x')}`);
 
     if (LINT) {
-      const isCover = job.platform === 'pinterest' || !job.slide || job.slide === 'slide-01.html';
-      const lint = await page.evaluate(({ isCover, platform, L, W, H }) => {
+      const isCover = !job.slide || job.slide === 'slide-01.html';
+      const lint = await page.evaluate(({ isCover, L }) => {
         const out = [];
         const words = t => (t.match(/\S+/g) || []).length;
         const visible = el => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.width > 0 && r.height > 0; };
         const hook = document.querySelector('[data-hook]');
         if (isCover) {
-          if (!hook) out.push('no [data-hook] headline on the cover/pin');
+          if (!hook) out.push('no [data-hook] headline on the cover');
           else {
             const w = words(hook.innerText), px = parseFloat(getComputedStyle(hook).fontSize);
             if (w > L.hookMaxWords) out.push(`hook is ${w} words (max ${L.hookMaxWords})`);
-            if (px < L.hookMinPx[platform]) out.push(`hook font ${Math.round(px)}px (min ${L.hookMinPx[platform]})`);
+            if (px < L.hookMinPx) out.push(`hook font ${Math.round(px)}px (min ${L.hookMinPx})`);
           }
         }
         // walk text nodes
@@ -148,20 +147,9 @@ async function renderOne(ctx, job) {
         }
         if (small.size) out.push(`text below ${L.textFloorPx}px: ${[...small].slice(0, 3).join(', ')}${small.size > 3 ? ` (+${small.size - 3})` : ''}`);
         const budget = isCover ? L.wordBudget.cover : L.wordBudget.body;
-        if (total > budget) out.push(`${total} visible words (budget ${budget}${isCover ? ' on a cover/pin' : ''}; wrap footnotes in [data-fine])`);
-        // Pinterest overlays its own icons bottom-right
-        if (platform === 'pinterest') {
-          const zx = W * (1 - L.brZone.w), zy = H * (1 - L.brZone.h);
-          for (const el of document.querySelectorAll('body *')) {
-            if (el.closest('[data-allow-br]') || !visible(el)) continue;
-            const leaf = !el.children.length && el.textContent.trim() || ['IMG', 'CANVAS'].includes(el.tagName);
-            if (!leaf) continue;
-            const r = el.getBoundingClientRect();
-            if (r.right > zx && r.bottom > zy && r.left < W && r.top < H) { out.push(`content in Pinterest bottom-right zone: <${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 20)}" (mark [data-allow-br] only for pure decoration)`); break; }
-          }
-        }
+        if (total > budget) out.push(`${total} visible words (budget ${budget}${isCover ? ' on a cover' : ''}; wrap footnotes in [data-fine])`);
         return out;
-      }, { isCover, platform: job.platform, L: LIMITS, W, H });
+      }, { isCover, L: LIMITS });
       problems.push(...lint.map(l => `lint: ${l}`));
     }
 
@@ -180,9 +168,9 @@ async function renderOne(ctx, job) {
 }
 
 // ---- sameness check -------------------------------------------------------
-// Dominant colour bucket per cover/pin (8x8 grid, hue x lightness). Too many in one bucket = the feed looks like one template.
+// Dominant colour bucket per cover (8x8 grid, hue x lightness). Too many in one bucket = the feed looks like one template.
 async function sameness(ctx, results) {
-  const covers = results.filter(r => r.out && (r.platform === 'pinterest' || !r.slide || r.slide === 'slide-01.html'));
+  const covers = results.filter(r => r.out && (!r.slide || r.slide === 'slide-01.html'));
   const page = await ctx.newPage();
   await page.goto(`${ORIGIN}/batch/`).catch(() => {});
   const buckets = [];
@@ -206,53 +194,70 @@ async function sameness(ctx, results) {
   }
   await page.close();
   const warns = [], by = {};
-  for (const { r, bucket } of buckets) (by[r.platform + ':' + bucket] ||= []).push(r.slug);
-  for (const [k, slugs] of Object.entries(by)) {
-    const max = k.startsWith('pinterest') ? 3 : 2;
-    if (slugs.length > max) warns.push(`${slugs.length} ${k.split(':')[0]} covers share one dominant colour (${k.split(':')[1]}): ${slugs.join(', ')}. Max ${max}. Re-colour or re-compose some.`);
+  for (const { r, bucket } of buckets) (by[bucket] ||= []).push(r.slug);
+  for (const [bucket, slugs] of Object.entries(by)) {
+    const max = LIMITS.coverBucketMax;
+    if (slugs.length > max) warns.push(`${slugs.length} covers share one dominant colour (${bucket}): ${slugs.join(', ')}. Max ${max}. Re-colour or re-compose some.`);
   }
   return { warns, buckets };
 }
 
 // ---- preview.html ---------------------------------------------------------
+// Grid test at real size (~130px tiles, as on a phone profile), full-size grid mock with carousel strips,
+// and reels found at reels/<slug>/<slug>.mp4 (+ <slug>-cover.png) so the owner reviews everything in one page.
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function findReels() {
+  const dir = path.join(BATCH, 'reels'), out = [];
+  if (!(await exists(dir))) return out;
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const mp4 = path.join(dir, e.name, `${e.name}.mp4`), cover = path.join(dir, e.name, `${e.name}-cover.png`);
+    if (await exists(mp4)) out.push({ slug: e.name, mp4: `reels/${e.name}/${e.name}.mp4`, cover: (await exists(cover)) ? `reels/${e.name}/${e.name}-cover.png` : null });
+  }
+  return out.sort((x, y) => x.slug.localeCompare(y.slug));
+}
 async function writePreview(results, extraWarns = []) {
   const rel = r => path.relative(BATCH, r.out).split(path.sep).join('/');
   const ok = results.filter(r => r.out);
-  const pins = ok.filter(r => r.platform === 'pinterest');
-  const igByPost = new Map();
-  for (const r of ok.filter(r => r.platform === 'instagram')) {
-    (igByPost.get(r.slug) || igByPost.set(r.slug, []).get(r.slug)).push(r);
-  }
-  const igCards = [...igByPost.entries()].map(([slug, slides]) =>
-    `<figure class="ig"><div class="frame"><img src="${esc(rel(slides[0]))}" alt="">${slides.length > 1 ? `<span class="badge">1/${slides.length}</span>` : ''}</div><figcaption>${esc(slug)}</figcaption>` +
-    (slides.length > 1 ? `<div class="strip">${slides.map(s => `<img src="${esc(rel(s))}" alt="">`).join('')}</div>` : '') + `</figure>`).join('\n');
+  const byPost = new Map();
+  for (const r of ok) (byPost.get(r.slug) || byPost.set(r.slug, []).get(r.slug)).push(r);
+  const reels = await findReels();
+  // grid order: posts and reels interleaved alphabetically by slug (slugs carry the day prefix, e.g. c1-, r1-)
+  const tiles = [...[...byPost.entries()].map(([slug, slides]) => ({ slug, img: rel(slides[0]), n: slides.length })),
+                 ...reels.map(r => ({ slug: r.slug, img: r.cover, reel: true }))].sort((x, y) => x.slug.localeCompare(y.slug));
+  const tile = t => `<figure class="ig"><div class="frame">${t.img ? `<img src="${esc(t.img)}" alt="">` : '<span class="nocover">no cover</span>'}${t.reel ? '<span class="badge">reel</span>' : t.n > 1 ? `<span class="badge">1/${t.n}</span>` : ''}</div><figcaption>${esc(t.slug)}</figcaption></figure>`;
+  const strips = [...byPost.entries()].filter(([, s]) => s.length > 1).map(([slug, slides]) =>
+    `<h3>${esc(slug)} &middot; ${slides.length} slides</h3><div class="strip">${slides.map(s => `<img src="${esc(rel(s))}" alt="">`).join('')}</div>`).join('\n');
+  const reelCards = reels.map(r => `<figure class="reel"><video src="${esc(r.mp4)}" ${r.cover ? `poster="${esc(r.cover)}"` : ''} controls preload="metadata"></video><figcaption>${esc(r.slug)}</figcaption></figure>`).join('\n');
   const html = `<!doctype html><meta charset="utf-8"><title>Batch preview</title>
 <style>
 body{margin:0;padding:32px;background:#161616;color:#eee;font:14px/1.4 system-ui,sans-serif}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:32px 0 12px;text-transform:uppercase;letter-spacing:.08em;color:#aaa}
-.pins{columns:5 200px;column-gap:14px}.pin{break-inside:avoid;margin:0 0 14px}.pin img{width:100%;display:block;border-radius:16px}
-.pin figcaption,.ig figcaption{padding:4px 2px;color:#999;font-size:12px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:32px 0 12px;text-transform:uppercase;letter-spacing:.08em;color:#aaa}h3{font-size:13px;margin:18px 0 6px;color:#ccc}
+figcaption{padding:4px 2px;color:#999;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:4px;max-width:908px}
+.phone{display:grid;grid-template-columns:repeat(3,130px);gap:2px;background:#fff;padding:8px;border-radius:18px;width:fit-content}.phone figcaption{display:none}
 .ig{margin:0}.frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.nocover{position:absolute;inset:0;display:grid;place-items:center;color:#f66}
 .badge{position:absolute;top:8px;right:8px;background:#000a;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px}
-.strip{display:flex;gap:2px;overflow-x:auto;margin-top:2px}.strip img{height:90px;width:auto;flex:none}
+.phone .badge{top:3px;right:3px;font-size:9px;padding:1px 5px}
+.strip{display:flex;gap:4px;overflow-x:auto}.strip img{height:240px;width:auto;flex:none}
+.reels{display:flex;gap:16px;flex-wrap:wrap}.reel{margin:0}.reel video{width:270px;aspect-ratio:9/16;background:#000;display:block;border-radius:8px}
 .warn{background:#4a1d1d;border:1px solid #a33;padding:8px 12px;border-radius:8px;margin:8px 0}
-.feed{columns:2 236px;column-gap:10px;width:482px;background:#fff;padding:10px;border-radius:24px}.feed img{width:236px;display:block;margin:0 0 10px;border-radius:14px;break-inside:avoid}
 </style>
-<h1>Batch preview</h1><div>${esc(path.basename(BATCH))} &middot; ${pins.length} pins &middot; ${igByPost.size} Instagram posts &middot; ${new Date().toISOString().slice(0, 10)}</div>
+<h1>Batch preview</h1><div>${esc(path.basename(BATCH))} &middot; ${byPost.size} carousels &middot; ${reels.length} reels &middot; ${new Date().toISOString().slice(0, 10)}</div>
 ${results.filter(r => r.problems.length).map(r => `<div class="warn"><b>${esc(path.relative(BATCH, r.file))}</b>: ${esc(r.problems.join('; '))}</div>`).join('')}
 ${extraWarns.map(w => `<div class="warn"><b>sameness</b>: ${esc(w)}</div>`).join('')}
-<h2>Feed test: Pinterest at real size (236px columns) &middot; squint: can you read every hook?</h2>
-<div class="feed">${pins.map(r => `<img src="${esc(rel(r))}" alt="">`).join('')}</div>
-<h2>Pinterest (1000&times;1500)</h2><div class="pins">${pins.map(r => `<figure class="pin"><img src="${esc(rel(r))}" alt=""><figcaption>${esc(r.slug)}</figcaption></figure>`).join('\n')}</div>
-<h2>Instagram grid mock (1080&times;1440, first slide shown; carousels expanded below each tile)</h2><div class="grid">${igCards}</div>`;
+<h2>Grid test at phone size (130px tiles) &middot; squint: can you read every hook?</h2>
+<div class="phone">${tiles.map(tile).join('')}</div>
+<h2>Grid mock (first slide / reel cover)</h2><div class="grid">${tiles.map(tile).join('\n')}</div>
+<h2>Carousels, every slide</h2>${strips}
+<h2>Reels</h2><div class="reels">${reelCards || '<span>No reels rendered yet.</span>'}</div>`;
   await writeFile(path.join(BATCH, 'preview.html'), html);
 }
 
 // ---- main -----------------------------------------------------------------
 const jobs = await discover();
-if (!jobs.length) { console.error(`no posts found under ${BATCH}/{pinterest,instagram}`); process.exit(2); }
+if (!jobs.length) { console.error(`no posts found under ${BATCH}/instagram`); process.exit(2); }
 
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ deviceScaleFactor: 1 });
