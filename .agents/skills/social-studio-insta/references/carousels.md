@@ -14,10 +14,10 @@ What the slides say, and in what order, for the Expansion and Interactive slots.
 - High contrast between hook and background. Allow 0–4 punchy words beyond the hook (a number, a label). Nothing else competes.
 - Keep the cover's promise. No bait.
 - **Stranger-proof:** the hook passes the stranger test (`hooks.md`): no game jargon unless the cover's picture shows it.
-- **Game kicker:** a small line naming the game and its type ("Kingdomino · family tile game", ≤5 words, ≥26 px, quiet tier). It counts toward the cover's 18-word limit.
+- **Game kicker:** a small line naming the game and its kind ("Kingdomino · family board game", ≤5 words, ≥26 px, quiet tier). It counts toward the cover's 18-word limit.
 
 ## 2a. Slide 2 = context line (required)
-- The first swipe tells a stranger what the game is before any content: 1–2 sentences (15–25 words) and a picture (a mini board, a piece, a hand of cards). Strategy and expansion posts say how it plays (what you build or race for, and the pieces the later slides name). Interactive posts say what the game is in one line, then the rules of the quiz.
+- The first swipe tells a stranger what the game is before any content: 1–2 sentences (15–25 words) and a picture (a mini board, a piece, a hand of cards). The first sentence names the game and its kind ("Kingdomino is a family board game."). Strategy and expansion posts say how it plays (what you build or race for, and the pieces the later slides name). Interactive posts say what the game is in one line, then the rules of the quiz.
 - Every game term on later slides is defined here or shown in a picture before it's used.
 - This slide still gives something on its own; it isn't filler. Count it in the slide total (8–10 deep, 6–8 light). (Owner decision 2026-11-28.)
 

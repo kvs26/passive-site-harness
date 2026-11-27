@@ -41,7 +41,7 @@ Score each 0–2 (0 no, 1 partly, 2 yes). **Truth and Pull are pass/fail: a 0 on
 Keep the winner and the runner-up (the alt, for a later re-test). Log the winner's mechanism for `results.md`.
 
 ## 4. Format rules
-- **Carousel cover:** ≤8 words, one idea, legible at grid size, passes the stranger test. It promises the swipe (arrow or "1 of N" cue). Add a small kicker naming the game and its type ("Kingdomino · family tile game", ≤5 words) so a stranger knows what it's about.
+- **Carousel cover:** ≤8 words, one idea, legible at grid size, passes the stranger test. It promises the swipe (arrow or "1 of N" cue). Add a small kicker naming the game and its type ("Kingdomino · family board game", ≤5 words) so a stranger knows what it's about.
 - **Reel:** first 1.5 s fires three channels at once: first frame (striking or in motion), on-screen text, first spoken words. The on-screen hook text backs up the spoken line without repeating it word for word (the synced captions already do that). Must work muted. State the promise within 3 s.
 - **Caption first line:** the gap lands inside ~125 characters, before "more". No warm-up words.
 
