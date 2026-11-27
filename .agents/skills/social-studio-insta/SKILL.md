@@ -32,9 +32,9 @@ Slugs: `c1-…`, `c2-…` for carousels, `r1-…`, `r2-…` for reels, `l1-…` 
 | Slot | Format | Day |
 |---|---|---|
 | Expansion | carousel, deep (8–10 slides), links to its site page | Mon |
-| Trivia / history | reel, 40–60 s | Wed |
+| Trivia / history | reel, 45–70 s | Wed |
 | Interactive | carousel (6–8 slides): guess, this-or-that, rate, spot the mistake | Fri |
-| Strategy / fun fact | reel, 50–90 s | Sun |
+| Strategy / fun fact | reel, 60–100 s | Sun |
 | Launch (guide-launch weeks only) | promo reel, 25–45 s, free sample chapter only | launch day |
 
 The profile's mix wins if it differs. Four different games, none covered in the last 4 batches (check the ledger). Any board game is fair; only the Expansion slot needs a site page. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
@@ -89,6 +89,6 @@ Write `sites/<slug>/social/profile.md` (copy the structure of the existing one) 
 
 ## Tools in this folder
 - `render.mjs`: carousels → PNGs, lint, sameness, `preview.html` (grid at phone size, every slide, reels). See `README.md`.
-- `voice.sh <script.txt> <out-dir> [speed]`: the profile's voice → `voice.wav`.
+- `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (default speed 0.95; blank lines in the script become `gap_s` pauses, default 1.0 s).
 - `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed, normalised for Instagram.
 - `build-post-this.mjs <batch-dir>`: the posting sheet, built from `copy/`.

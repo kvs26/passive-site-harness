@@ -18,12 +18,13 @@ Every post gets a **Concept card** before any HTML. The kit supplies only consta
 4. Safe zones and size floors (lint-enforced).
 5. A **palette bank** of 10 to 14 approved colours and a **font bank** of 6 to 8 approved pairings, both in `style-kit/kit.json`. A post picks one palette (3 to 4 colours) and one pairing. No two posts in a batch use the same palette+pairing.
 
-### Concept card (one per post, 6 lines, goes in `plan.md`)
+### Concept card (one per post, 8 lines, goes in `plan.md`)
 ```
 HOOK:        the exact on-image headline (<= 8 words) + the mechanism it uses
 PROMISE:     what the stranger gets by tapping/swiping (one sentence, true)
 FOCAL OBJECT: the one thing the eye lands on (giant numeral, drawn dice, 3D tile, split duel, diagram...)
 GAME MOTIF:  how the design represents this game (its setting, mood, mechanism; own drawn parts, never publisher art)
+WORLD:       the backdrop that fills the whole frame: the game's world as a scene, pattern or surface (e.g. a top-down countryside for Kingdomino, a racetrack apron for Heat), with texture and depth
 ARCHETYPE:   from the library below (no repeats in a batch unless the content differs; >2 repeats never)
 PALETTE+TYPE: bank picks, with the contrast pair for the headline
 FEED CHECK:  what it looks like at 130px wide (grid tile), in one sentence
@@ -37,6 +38,8 @@ Instagram grid tiles show about 130px wide. Design the thumbnail, then add detai
 2. Hook: at most 8 words (lint), at least 100px on a 1080px cover (lint), bold weight, heavy contrast (black on cream, cream on ink; test in greyscale).
 3. A cover carries at most 18 visible words including the wordmark (lint). Detail moves to the following slides.
 4. Use the full height. No dead bars, no centred small card on a coloured field.
+4a. **No flat backgrounds.** The backdrop is the game's world (the Concept card's WORLD line): a scene, pattern or surface with texture and depth, in the post's palette. A plain single-colour field, or a plain field with a faint border, fails. Keep the world quieter than the focal object (lower contrast, muted or blurred) so text still reads.
+4b. **No empty zones.** Safe zones keep key text out of an area; they never leave it blank. The world art runs to every edge, including under Instagram's UI.
 5. Contrast between neighbours: adjacent tiles in the feed must differ in dominant colour and composition. Sameness check: max 2 covers per dominant colour bucket.
 6. Faces are not needed. The object is the hero (dice, tile, box silhouette, meeple, number).
 7. Reel covers: key text inside the centre 3:4 crop (the grid shows reels cropped to 3:4).
@@ -106,6 +109,7 @@ For every post, answer yes/no with one line of evidence, and list fixes:
 5. Is any text smaller than the floor, or any slide mostly sentences?
 6. Does the caption first line add to the hook instead of repeating it?
 7. Reels: is anything critical in the bottom 35%, do captions match the spoken words, is every hold long enough to follow?
+7a. Is the background the game's world (no flat colour), and does the frame read full, with no blank band at the top or bottom and the focal object centred in the usable area?
 8. Is every claim on a slide or in the voice-over backed by a source in `copy/<slug>.md`?
 Also view the phone-size grid test in `preview.html`; if it reads as one campaign template, fail the batch.
 
