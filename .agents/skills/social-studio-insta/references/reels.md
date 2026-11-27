@@ -4,16 +4,16 @@ Every reel has a voice-over. The old silent 10–20 s text reels were too fast t
 
 ## Length (the idea sets it; never pad, never over 100 s)
 
-The word count sets the pace; the length is words plus pauses. George at speed 0.95 speaks about **2.4 words a second** (measured: 219 words took 85.6 s at 1.0 in test-reel-02, 2026-11-27; that reel felt rushed, so budgets were cut and the extra time went to pauses).
+The word count sets the pace; the length is words plus pauses. George at speed 0.95 speaks about **2.5 words a second** of speech (measured in test-reel-02: 194 words in 86.3 s including nine 1.0 s pauses). At 1.0 with no pauses (219 words in 85.6 s) the reel felt rushed, so budgets include the pauses and the context line.
 
-| Type | Length | Spoken words (max is a hard cap) |
+| Type | Length | Spoken words (max is a hard cap; includes the context line) |
 |---|---|---|
-| Trivia / history | 45–70 s | 90–135 |
-| Strategy / rule fix | 60–100 s | 115–190 |
-| Expansion verdict | 45–80 s | 90–155 |
+| Trivia / history | 45–70 s | 90–140 |
+| Strategy / rule fix | 60–100 s | 115–210 |
+| Expansion verdict | 45–80 s | 90–165 |
 | Launch promo | 25–45 s | 55–100 |
 
-Estimated length = words ÷ 2.4 + 1 s per beat pause + tail. The extra seconds over the old caps go to pauses and holds, never to more words. A strategy idea that needs more than 190 words becomes a carousel or a two-part reel.
+Estimated length = words ÷ 2.5 + 1 s per beat pause + tail. The extra seconds over the old caps go to pauses, holds and the context line, never to more strategy talk. A strategy idea that needs more than 210 words becomes a carousel or a two-part reel.
 
 ## Pace and pauses (viewers need time to see each move)
 
@@ -25,7 +25,12 @@ Estimated length = words ÷ 2.4 + 1 s per beat pause + tail. The extra seconds o
 ## Retention rules
 
 - **Hook in 1.5 s on three channels:** the first frame, the on-screen text and George's first words all say it. No intro, logo or greeting. Frame 0 is already the hook.
+- **Stranger-proof hook (no game jargon in the first 2 s):** someone who has never heard of the game must understand the hook. Use plain words for what's at stake (points, a lost game, money, a surprise). Any game term in the first 2 s (a piece, a rule name, a card type) must be visible in the picture at the same moment, e.g. "Nine lake squares. Zero points." over a board where the 9 lake squares and the 0 are plain to see. Banned in the first 2 s: unexplained piece names, edition or scenario numbers, insider questions ("6 white in Quacks: 25% or 40%?", "Rolled a 7. Do dev cards count?"). Frame 0 is already moving: something lands, stamps or slides in by 0.3 s. (Owner decision 2026-11-28: the 11-16 and 11-21 reels had insider hooks on static frames, and their 3-second hold was close to zero.)
 - **Promise within 3 s:** "By the end you'll know…". Then keep it. A hook the reel doesn't pay off causes a drop-off cliff.
+- **Context line (required opening for every reel type):** right after the promise, one or two sentences (15–25 words, its own pause block) that tell someone who has never played what the game is. Show it on screen as George says it. What it covers depends on the type:
+  - Strategy and expansion: how it plays: what you build or race for, and the one or two pieces the rest of the reel names (tiles, crowns, cards).
+  - Trivia / history: what the game is and who plays it ("Quacks is a push-your-luck game where you pull ingredients from a bag").
+  - Launch promo: what the game is, then what the guide covers. Every term used later (territory, line, engine, track) is either defined here or obvious from the picture. Test: a viewer who has never seen the game can follow the worked example. Most reach comes from strangers who don't own the game; without this line they enjoy the feel but learn nothing. (Owner decision 2026-11-28, from the Kingdomino test reel.)
 - **Open a loop early** and close it late ("the last move is the one that wins").
 - **Number the steps** so progress shows ("Step 2").
 - **A worked example** on an animated board or diagram: one real game situation, move by move. George names each move as it happens on screen.
@@ -38,30 +43,32 @@ Estimated length = words ÷ 2.4 + 1 s per beat pause + tail. The extra seconds o
 
 ## Beat structures
 
-**Trivia, 55 s (about 110 words)**
+**Trivia, 58 s (about 120 words)**
 
 | Time | Beat |
 |---|---|
 | 0–1.5 | Hook: the surprising fact or question |
 | 1.5–5 | Promise + open loop · pause |
-| 5–14 | Setup: who, when, where (date and place on screen) |
-| 14–38 | The story in 3 numbered beats, a new visual every 3–5 s · pause after each |
-| 38–46 | Payoff: the answer the hook promised |
-| 46–51 | CTA (send / comment) |
-| 51–55 | Loop line back to the hook |
+| 5–11 | Context line: what the game is and who plays it · pause |
+| 11–17 | Setup: who, when, where (date and place on screen) |
+| 17–41 | The story in 3 numbered beats, a new visual every 3–5 s · pause after each |
+| 41–49 | Payoff: the answer the hook promised |
+| 49–54 | CTA (send / comment) |
+| 54–58 | Loop line back to the hook |
 
-**Strategy, 85 s (about 175 words)**
+**Strategy, 92 s (about 195 words)**
 
 | Time | Beat |
 |---|---|
 | 0–1.5 | Hook: the mistake or the claim, shown on the board |
 | 1.5–5 | Promise ("By the end you'll know when to…") · pause |
-| 5–14 | The usual play, and what it costs |
-| 14–23 | The rule or idea in one sentence · pause |
-| 23–62 | Worked example: steps 1–3 move by move, pause after each; re-hook near 43 s |
-| 62–72 | Payoff: the result in numbers (points, odds, turns) |
-| 72–79 | One-line recap the viewer can use tonight |
-| 79–85 | CTA (save) + loop back |
+| 5–13 | Context line: what the game is and what you do, shown on the board · pause |
+| 13–21 | The usual play, and what it costs |
+| 21–29 | The rule or idea in one sentence · pause |
+| 29–68 | Worked example: steps 1–3 move by move, pause after each; re-hook near 48 s |
+| 68–78 | Payoff: the result in numbers (points, odds, turns) |
+| 78–85 | One-line recap the viewer can use tonight |
+| 85–92 | CTA (save) + loop back |
 
 ## Writing the voice script
 
@@ -77,8 +84,9 @@ Estimated length = words ÷ 2.4 + 1 s per beat pause + tail. The extra seconds o
 All reel scripts in one message. Per reel:
 
 1. **Hook:** the chosen one, then the 4 alternates on one line.
-2. **Beat table:** `time · spoken line (the exact words George says) · on-screen text · what moves`.
-3. **CTA**, plus word count and estimated length (words ÷ 2.4 + pauses + tail), with the blank-line pauses marked.
+2. **Beat table:** `time · spoken line (the exact words George says) · on-screen text · what moves`. The context line is its own row right after the promise.
+3. **Beginner check:** one line naming every game term the reel uses and where it's defined (context line or picture).
+4. **CTA**, plus word count and estimated length (words ÷ 2.5 + pauses + tail), with the blank-line pauses marked.
 
 Build only after the owner says "ok".
 
@@ -121,6 +129,7 @@ The voice comes first because its word timings drive every caption and animation
 - Focal object centred in the usable area (y ≈ 270–1248), with no empty band above or below it.
 - Background is the game's world, never flat.
 - Every animated move holds at least 1 s after George names it; spoken words within the type's cap.
+- Hook passes the stranger test (no unexplained game jargon in the first 2 s; frame 0 moving by 0.3 s). Context line present right after the promise; a viewer who has never played can follow the rest.
 
 ## Cover
 

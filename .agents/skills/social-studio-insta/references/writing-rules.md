@@ -35,3 +35,4 @@ Often empty: just, literally, honestly, simply, actually, truly, really. Cut the
 - Numbers and years as spoken words. Odd names spelled as they sound.
 - One idea per sentence. Over about 15 words, split it.
 - Captions show the words George says, in his order. Numbers may show as digits ("1904").
+- **Beginner test:** read it as someone who has never played the game. Every game term (territory, line, engine, track) is defined in the context line or shown in the picture before it's used. If not, add it to the context line or swap it for a plain word.

@@ -110,6 +110,7 @@ For every post, answer yes/no with one line of evidence, and list fixes:
 6. Does the caption first line add to the hook instead of repeating it?
 7. Reels: is anything critical in the bottom 35%, do captions match the spoken words, is every hold long enough to follow?
 7a. Is the background the game's world (no flat colour), and does the frame read full, with no blank band at the top or bottom and the focal object centred in the usable area?
+7b. Stranger test: does the hook (first 2 s of a reel, carousel cover) make sense with no game knowledge, and does the context line (right after a reel's promise, carousel slide 2) let someone who has never played follow the rest?
 8. Is every claim on a slide or in the voice-over backed by a source in `copy/<slug>.md`?
 Also view the phone-size grid test in `preview.html`; if it reads as one campaign template, fail the batch.
 

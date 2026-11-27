@@ -47,6 +47,7 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 - **One game per post; the design looks like that game** (its setting, mood and mechanism, drawn with our own parts).
 - **No repeated layout** in a batch. Shared parts are fine; shared composition is not. Lint failures are design bugs: redesign, never loosen `LIMITS`.
 - **Hook and Concept card before any HTML.**
+- **Stranger-proof:** every hook passes the stranger test (no game jargon a newcomer can't read, unless the picture shows it), and every post has a context line saying what the game is: right after the promise on a reel, slide 2 on a carousel (`references/hooks.md`, `reels.md`, `carousels.md`).
 - **Value rule:** every post leaves the viewer with something usable or shareable without clicking. Never withhold the answer to sell.
 - **Music:** Meta Sound Collection tracks only (from `style-kit/audio/`), logged in `used.md`, no reuse within 3 batches, no seasonal tracks out of season.
 
