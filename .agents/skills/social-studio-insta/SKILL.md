@@ -53,13 +53,13 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 
 ## Owner touchpoints (only these three)
 1. **Kickoff** (one message, at the start, before any work): results screenshots for the last batch (or "skip"); is a guide launching this week (game, date, are the page, sample and checkout live)?; batch start date (default: next Monday); any games wanted or banned; optional: 3–5 reel links that caught their eye. Then work without further questions until stop 2.
-2. **Plan approval** (one message): the brief table (day · slot · game · hook · focal object + archetype · link), the 7-day Stories plan, and every reel script (format in `references/reels.md`). Build nothing until "ok"; apply edits, then build.
+2. **Plan approval** (one message): the brief table (day · slot · game · hook · focal object + archetype · link), for each reel game its tag and post count (or "unread: please check in the app"; the owner replies with the counts alongside "ok"; under 50k means the game is swapped before any build), the 7-day Stories plan, and every reel script (format in `references/reels.md`). Build nothing until "ok"; apply edits, then build.
 3. **Preview review:** `preview.html` plus a short list of open caveats. Loop on edits until approved, then write `post-this.md`.
 
 ## Steps
 1. **Results** → `batches/<prev>/results.md`: a per-post table (views, reach, saves, shares, comments, follows, profile visits; reels add 3-second hold, average watch time, % watched), follower vs non-follower share, and "what to steer" (3 bullets). Add the post results to `site-gaps.md` rows. Skip if the owner skips.
 2. **Trend radar** → `trends.md`. Read `references/trends.md`.
-3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights (family, party, strategy, co-op). Log games with expansions but no site page in `site-gaps.md`.
+3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights (family, party, strategy, co-op). **Well-known check for reel games:** read each shortlisted reel game's Instagram tag page (`references/trends.md` §7); a game under 50k posts doesn't get a reel (swap it, or use it for a carousel). A count the agent can't read goes to the owner at stop 2. Log games with expansions but no site page in `site-gaps.md`.
 4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page.
 5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, scored; keep the winner and runner-up. Read `references/hooks.md`.
 6. **Concept cards** → `plan.md`, one per post (hook, promise, focal object, game motif, archetype, palette + type, grid check). No archetype or dominant colour repeated. Read `references/design-playbook.md`.
