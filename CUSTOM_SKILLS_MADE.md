@@ -44,3 +44,7 @@ Since 2026-11: every post gets its own design (no fixed templates); the renderer
 ## spread-site
 Takes the owner through promoting a site outside Google, one channel at a time (Reddit, forums, directories, Q&A, YouTube), with draft posts written in the owner's voice.
 - Uses no downloaded skills.
+
+## expansion-deep-dives
+Writes and fact-checks the plain-English "full breakdown" text for every expansion page on the buyer's-guide site, five games at a time. A small script (`scripts/batch.mjs`) keeps a progress file in the site (`.scratch/expansion-deep-dives/progress.json`), picks the next five unfinished games and splits each game's missing pages into writer chunks, so the work can continue across sessions. Per batch: writer subagents, then a rules checker and a fresh-reader subagent per chunk, then fixes and an editor read. All subagents run on Sonnet at high effort.
+- Uses no downloaded skills. The text standard lives in the site: `sites/board-game-expansion-buyers-guide/docs/expansion-deep-dive-standard.md`.
