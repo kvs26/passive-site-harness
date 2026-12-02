@@ -94,7 +94,11 @@ Build only after the owner says "ok".
 
 The voice comes first because its word timings drive every caption and animation.
 
-1. **Voice:** write the approved spoken lines to `reels/<slug>/script.txt`, then `sh .agents/skills/social-studio-insta/voice.sh reels/<slug>/script.txt reels/<slug>/tts` → `tts/voice.wav` (voice, model and speed 0.95 come from the profile; speed via `atempo`, pitch kept; blank lines become beat pauses). Listen to the names; regenerate any line George says wrong.
+1. **Voice:** write the approved spoken lines to `reels/<slug>/script.txt`. The main session asks the owner which engine to use (every time; see SKILL.md "Tools in this folder") and gives the answer to the reel subagent. Then run one of:
+   - **Ming · UK_George:** `sh .agents/skills/social-studio-insta/voice.sh reels/<slug>/script.txt reels/<slug>/tts` → `tts/voice.wav` (voice, model and speed 0.95 come from the profile; speed via `atempo`, pitch kept; blank lines become exact 1.0 s beat pauses).
+   - **Gemini · Charon:** `sh .agents/skills/social-studio-insta/voice-gemini.sh reels/<slug>/script.txt reels/<slug>/tts` → `tts/voice.wav` (one call for the whole script; blank lines become `<long pause>` whose length the model picks, so read the printed pause list and rely on the transcript's word timings, not on a fixed 1.0 s; speed default 1.0). A regenerated Gemini script sounds like a new take: redo the whole script, never splice one new line into an old take.
+
+   Listen to the names and the very end of the clip; regenerate any line the voice says wrong.
 2. **Transcribe** for word timings (`hyperframes-recipe.md`). Fix any word the transcript got wrong; if George said it wrong, regenerate the line.
 3. **Build** the HyperFrames project: kit fonts and colours, the board or diagram, word-synced captions.
 4. **Check** (below).
