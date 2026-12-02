@@ -3,7 +3,8 @@
  * batch.mjs — progress tracker and batch picker for the expansion deep dives.
  *
  *   node batch.mjs status               overall progress and the next batch
- *   node batch.mjs next [n=5]           the next n unfinished games, with what to write / check per expansion
+ *   node batch.mjs next [n=1]           the next n unfinished games, with what to write / check per expansion
+ *   node batch.mjs catalog <game> [slug ...]   compact catalog records (no null fields) for the game's expansions
  *   node batch.mjs checked <game> [slug ...]   record that the checkers passed (all existing pages of the game, or the named ones)
  *   node batch.mjs done <game>          mark a game finished (needs every page written, valid and checked)
  *   node batch.mjs reopen <game>        take a game back out of "done"
@@ -19,7 +20,6 @@ const progressUrl = new URL('.scratch/expansion-deep-dives/progress.json', site)
 const catalog = JSON.parse(readFileSync(new URL('src/data/catalog.json', site), 'utf8'));
 const { lintDeepDive, FULL_TYPES } = await import(new URL('src/lib/deep-dive-lint.mjs', site).href);
 
-const CHUNK = 8; // most expansions one writer should take on
 const load = () => (existsSync(progressUrl) ? JSON.parse(readFileSync(progressUrl, 'utf8')) : { version: 1, games: {}, checked: [] });
 const save = (p) => { mkdirSync(new URL('./', progressUrl), { recursive: true }); writeFileSync(progressUrl, JSON.stringify(p, null, 2) + '\n'); };
 const fileFor = (e) => new URL(`src/data/deep-dives/${e.game}/${e.slug}.md`, site);
@@ -58,10 +58,10 @@ if (cmd === 'status') {
   const next = pending().slice(0, 5).map((g) => g.slug);
   console.log(`Next batch: ${next.join(', ') || '(none, all games done)'}`);
 } else if (cmd === 'next') {
-  const n = Number(args[0] || 5);
+  const n = Number(args[0] || 1);
   const batch = pending().slice(0, n);
   if (!batch.length) { console.log('All games are done.'); process.exit(0); }
-  console.log(`Next ${batch.length} game(s). Writers: one per chunk of at most ${CHUNK} expansions marked WRITE. Checkers: one rules checker and one fresh reader per chunk, over every page of that chunk marked CHECK or WRITE.\n`);
+  console.log(`Next ${batch.length} game(s). WRITE/REWRITE = needs a page, CHECK = written, not yet self-checked.\n`);
   for (const g of batch) {
     const r = gameReport(g, progress);
     console.log(`## ${g.slug}  (${g.name})  ${r.pages.length} expansions: ${Object.entries(r.counts).map(([k, v]) => `${v} ${k}`).join(', ')}`);
@@ -71,11 +71,15 @@ if (cmd === 'status') {
       const action = { missing: 'WRITE', invalid: 'REWRITE', written: 'CHECK', checked: 'ok' }[p.state];
       console.log(`  ${action.padEnd(7)} ${p.e.slug}  [${p.e.type}, ${depth}, verdict ${p.e.verdict ?? '-'}]${p.errors ? '  lint: ' + p.errors.join('; ') : ''}`);
     }
-    const chunks = [];
-    for (let i = 0; i < todo.length; i += CHUNK) chunks.push(todo.slice(i, i + CHUNK).map((p) => p.e.slug));
-    chunks.forEach((c, i) => console.log(`  writer chunk ${i + 1}/${chunks.length}: ${c.join(' ')}`));
     console.log('');
   }
+} else if (cmd === 'catalog') {
+  const [game, ...slugs] = args;
+  const list = expansionsOf(game).filter((e) => !slugs.length || slugs.includes(e.slug));
+  if (!list.length) { console.error(`No expansions for: ${game}`); process.exit(1); }
+  const g = catalog.games.find((x) => x.slug === game);
+  console.log(JSON.stringify(g));
+  for (const e of list) console.log(JSON.stringify(Object.fromEntries(Object.entries(e).filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length)))));
 } else if (cmd === 'checked') {
   const [game, ...slugs] = args;
   const g = games.find((x) => x.slug === game);
@@ -106,6 +110,6 @@ if (cmd === 'status') {
   save(progress);
   console.log(`${args[0]} reopened.`);
 } else {
-  console.error('Commands: status | next [n] | checked <game> [slug...] | done <game> | reopen <game>');
+  console.error('Commands: status | next [n] | catalog <game> [slug...] | checked <game> [slug...] | done <game> | reopen <game>');
   process.exit(1);
 }
