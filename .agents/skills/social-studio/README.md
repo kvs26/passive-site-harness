@@ -52,5 +52,6 @@ Details and measurements: `.scratch/social-studio-v1/research/03-rendering-stack
 ## Other tools in this folder
 
 - `voice.sh <script.txt> <out-dir> [speed]`: reel voice-over (Ming-3.0-tts, voice from the site profile) -> `voice.wav`. Needs the venv at `~/.local/share/social-studio-tts/venv` (`uv venv --python 3.12 <venv> && VIRTUAL_ENV=<venv> uv pip install mlx-audio`).
+- `voice-gemini.sh <script.txt> <out-dir> [speed]`: the same voice-over with Gemini 3.8 Flash TTS (voice Charon; `GEMINI_TTS_VOICE` overrides) -> `voice.wav`. One API call for the whole script, blank lines become `<long pause>`, the end-of-audio noise burst is cut, the last response is cached in `<out-dir>`. Needs `GEMINI_API_KEY` (env or the repo `.env`); the free tier allows about 10 TTS calls a day. Helper: `gemini_tts.py` (Python standard library, curl for HTTP). The skill asks the owner which engine to use before every reel voice step.
 - `add-audio.sh <reel.mp4> <voice.wav|-> <music> [music_start_s] [voice_delay_s]`: replaces the reel's audio with the voice plus a music bed at 0.14, normalised (about -16 LUFS, -1 dBTP), AAC 48 kHz.
 - `build-post-this.mjs <batch-dir>`: builds `post-this.md` from `copy/<slug>.md` + `copy/stories.md` (format documented at the top of the script) and lists missing pieces.

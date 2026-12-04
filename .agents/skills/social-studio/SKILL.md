@@ -54,13 +54,13 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 
 ## Owner touchpoints (only these three)
 1. **Kickoff** (one message, at the start, before any work): results screenshots for the last batch (or "skip"); is a guide launching this week (game, date, are the page, sample and checkout live)?; batch start date (default: next Monday); any games wanted or banned; optional: 3–5 reel links that caught their eye. Then work without further questions until stop 2.
-2. **Plan approval** (one message): the brief table (day · slot · game · hook · focal object + archetype · link), the 7-day Stories plan, and every reel script (format in `references/reels.md`). Build nothing until "ok"; apply edits, then build.
+2. **Plan approval** (one message): the brief table (day · slot · game · hook · focal object + archetype · link), for each reel game its tag and post count (or "unread: please check in the app"; the owner replies with the counts alongside "ok"; under 50k means the game is swapped before any build), the 7-day Stories plan, and every reel script (format in `references/reels.md`). Build nothing until "ok"; apply edits, then build.
 3. **Preview review:** `preview.html` plus a short list of open caveats. Loop on edits until approved, then write `post-this.md`.
 
 ## Steps
 1. **Results** → `batches/<prev>/results.md`: a per-post table (views, reach, saves, shares, comments, follows, profile visits; reels add 3-second hold, average watch time, % watched), follower vs non-follower share, and "what to steer" (3 bullets). Add the post results to `site-gaps.md` rows. Skip if the owner skips.
 2. **Trend radar** → `trends.md`. Read `references/trends.md`.
-3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights (family, party, strategy, co-op). Log games with expansions but no site page in `site-gaps.md`.
+3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights (family, party, strategy, co-op). **Well-known check for reel games:** read each shortlisted reel game's Instagram tag page (`references/trends.md` §7); a game under 50k posts doesn't get a reel (swap it, or use it for a carousel). A count the agent can't read goes to the owner at stop 2. Log games with expansions but no site page in `site-gaps.md`.
 4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page.
 5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, scored; keep the winner and runner-up. Read `references/hooks.md`.
 6. **Concept cards** → `plan.md`, one per post (hook, promise, focal object, game motif, archetype, palette + type, grid check). No archetype or dominant colour repeated. Read `references/design-playbook.md`.
@@ -92,5 +92,7 @@ Write `sites/<slug>/social/profile.md` (copy the structure of the existing one) 
 ## Tools in this folder
 - `render.mjs`: carousels → PNGs, lint, sameness, `preview.html` (grid at phone size, every slide, reels). See `README.md`.
 - `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (default speed 0.95; blank lines in the script become `gap_s` pauses, default 1.0 s).
+- `voice-gemini.sh <script.txt> <out-dir> [speed]`: the Google option, Gemini 3.8 Flash TTS with voice Charon → `voice.wav` (default speed 1.0). One API call for the whole script (steadier pitch than per-block calls), blank lines become `<long pause>` (the model picks the length, so beat gaps are not exact), the end-of-audio noise burst is cut, and the last response is cached. Needs internet and `GEMINI_API_KEY`; free tier is about 10 calls a day. Other voice: `GEMINI_TTS_VOICE=Kore`. Helper: `gemini_tts.py`.
+- **Which voice engine: ask the owner every time** before any reel's voice step (use AskUserQuestion; the reel subagent can't ask, so the main session asks first and passes the answer): (1) **Gemini · Charon** (`voice-gemini.sh`): steadier voice in one call, internet and a daily quota, approximate pauses; (2) **Ming · UK_George** (`voice.sh`): local, exact 1.0 s beat gaps, no quota. Use one engine per reel; never mix them inside a reel. Check the output's end for glitches and the names for mispronunciations whichever engine is chosen.
 - `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed, normalised for Instagram.
 - `build-post-this.mjs <batch-dir>`: the posting sheet (Instagram, YouTube Shorts and Pinterest tables), built from `copy/`.

@@ -46,6 +46,13 @@ A game that comes up with expansions but has no site page goes into `sites/board
 | Game | Expansions | Why it came up | Post | Post result |
 |---|---|---|---|---|
 
+## 7. Well-known check (reel games only)
+Reels reach strangers, and strangers only stop for games they have heard of. For each shortlisted reel game:
+1. Fetch `https://www.instagram.com/explore/tags/<gamename>/` once, logged out, as text (e.g. `catan`, `tickettoride`, `wingspan`). Note the post count.
+2. **Pass: 50k posts or more.** Under that, don't make a reel for the game: swap it, or use it in a carousel (carousels may use lesser-known games).
+3. If the count can't be read (login wall, no number), mark it "unread" in `plan.md` and in the stop-2 message so the owner can look it up in the app (search → Tags) and reply with the number; until then judge by plain recognisability (would a non-hobbyist know the name?). Never invent a count.
+4. Record game, tag, count and pass/fail in `trends.md`. 50k is a starting threshold; adjust it from `results.md` once reels of different fame have run.
+
 ## Rules
 - Every fact in a post is real and sourced. A trend is a reason to post, not a source.
 - Any board game is fair; a hot game with no site page still gets a post.
