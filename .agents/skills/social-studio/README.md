@@ -1,11 +1,11 @@
-# social-studio-insta renderer
+# social-studio renderer
 
 One shared renderer for every site. HTML/CSS (+ optional Three.js) -> exact 1080x1440 Instagram PNGs via Playwright's headless Chromium, plus `preview.html` (grid at phone size, every carousel slide, and the reels found in `reels/<slug>/`). No per-site scripts.
 
 ## Run
 
 ```sh
-cd .agents/skills/social-studio-insta
+cd .agents/skills/social-studio
 npm install                                   # once (playwright, three)
 npx playwright install chromium-headless-shell # once, if the browser is missing
 node render.mjs ../../../sites/<slug>/social/batches/<date>-NN

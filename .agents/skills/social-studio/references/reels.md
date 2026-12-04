@@ -94,12 +94,12 @@ Build only after the owner says "ok".
 
 The voice comes first because its word timings drive every caption and animation.
 
-1. **Voice:** write the approved spoken lines to `reels/<slug>/script.txt`, then `sh .agents/skills/social-studio-insta/voice.sh reels/<slug>/script.txt reels/<slug>/tts` → `tts/voice.wav` (voice, model and speed 0.95 come from the profile; speed via `atempo`, pitch kept; blank lines become beat pauses). Listen to the names; regenerate any line George says wrong.
+1. **Voice:** write the approved spoken lines to `reels/<slug>/script.txt`, then `sh .agents/skills/social-studio/voice.sh reels/<slug>/script.txt reels/<slug>/tts` → `tts/voice.wav` (voice, model and speed 0.95 come from the profile; speed via `atempo`, pitch kept; blank lines become beat pauses). Listen to the names; regenerate any line George says wrong.
 2. **Transcribe** for word timings (`hyperframes-recipe.md`). Fix any word the transcript got wrong; if George said it wrong, regenerate the line.
 3. **Build** the HyperFrames project: kit fonts and colours, the board or diagram, word-synced captions.
 4. **Check** (below).
 5. **Render** `<slug>.mp4`.
-6. **Mix:** `sh .agents/skills/social-studio-insta/add-audio.sh <slug>.mp4 assets/voice.wav <music> [music_start_s]`. It replaces the render's audio with voice (from t = 0, so start the voice at 0 in the composition) plus music at 0.14, normalised. Measure the track's loudness per second first (`ffmpeg … astats`) to skip a quiet intro or land a drop on the payoff.
+6. **Mix:** `sh .agents/skills/social-studio/add-audio.sh <slug>.mp4 assets/voice.wav <music> [music_start_s]`. It replaces the render's audio with voice (from t = 0, so start the voice at 0 in the composition) plus music at 0.14, normalised. Measure the track's loudness per second first (`ffmpeg … astats`) to skip a quiet intro or land a drop on the payoff.
 7. **Cover:** `<slug>-cover.png`.
 8. **Add to `preview.html`** with the cover.
 
@@ -136,6 +136,8 @@ The voice comes first because its word timings drive every caption and animation
 - Stands alone in the grid at about 130 px wide: one bold hook of 8 words or fewer (at least 100 px type at full size), high contrast, one picture.
 - Keep it inside the centre 3:4 crop (1080×1440) the profile grid shows.
 - Use the hook frame or a designed cover.
+- Always a designed cover (not just a paused frame), per the thumbnail rules in `design-playbook.md` (rules 9-12: 4-word hook, one loud object, colour clash, pick of 3).
+- Make it 1080×1920 with key text in the centre 3:4 crop; the same file is the YouTube Shorts and Pinterest cover.
 
 ## Results (per reel, in `results.md`)
 

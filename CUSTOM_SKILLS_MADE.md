@@ -26,7 +26,7 @@ Writes an original four-level learn-to-play and strategy guide as a PDF, plus a 
 - `research` (Matt Pocock): sweeps the sources for rules and strategy.
 - `handoff` (Matt Pocock): saves progress so a later session can resume a long guide.
 
-## social-studio-insta
+## social-studio
 Makes a weekly Instagram batch for a live site: 2 carousels and 2 reels with a local voice-over (plus a launch reel in guide-launch weeks) and a daily Stories plan. Carousels render to PNGs, reels to MP4s. Instagram only (Pinterest was dropped 2026-11-27).
 
 The useful parts of these skills are condensed into `references/` inside the skill, so the skill no longer loads them at run time:
@@ -39,7 +39,7 @@ The useful parts of these skills are condensed into `references/` inside the ski
 
 It still reads `hyperframes` / `hyperframes-cli` / `hyperframes-registry` (HeyGen) directly for reel builds, with a targeted list in `references/hyperframes-recipe.md`. Voice-over: Ming-3.0-tts (MIT licence), run locally through mlx-audio (`voice.sh`). The account's own details live in `sites/<slug>/social/profile.md`.
 
-Since 2026-11: every post gets its own design (no fixed templates); the renderer lints hooks, text size, word count and layout sameness. See `.agents/skills/social-studio-insta/references/design-playbook.md`.
+Since 2026-11: every post gets its own design (no fixed templates); the renderer lints hooks, text size, word count and layout sameness. See `.agents/skills/social-studio/references/design-playbook.md`.
 
 ## spread-site
 Takes the owner through promoting a site outside Google, one channel at a time (Reddit, forums, directories, Q&A, YouTube), with draft posts written in the owner's voice.

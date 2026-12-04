@@ -9,6 +9,8 @@
 //   date: 2026-11-30                   link: /guides/catan/   (site path; "/" for the home page)
 //   slides: 9                          (carousels)       music: Track name (mood)
 //   alt_summary: 1-3 sentences          launch_gate: false (true = post only after the product is live)
+//   pin_title: Pinterest title (all posts, <=100 chars)
+//   yt_title: option 1 || option 2 || option 3   (reels only; catchy YouTube Shorts titles, <=100 chars each)
 //   ai_label: false
 //   ---
 //   Caption:
@@ -33,7 +35,7 @@ const problems = [];
 const profile = await readFile(path.join(BATCH, '..', '..', 'profile.md'), 'utf8').catch(() => '');
 const SITE = (profile.match(/Site:\s*(https?:\/\/[^\s)]+)/) || [])[1]?.replace(/\/$/, '');
 if (!SITE) { console.error('no "Site: https://..." line in profile.md'); process.exit(2); }
-const UTM = slug => `utm_source=instagram&utm_medium=social&utm_campaign=social-studio&utm_content=${slug}`;
+const UTM = (slug, src = 'instagram') => `utm_source=${src}&utm_medium=social&utm_campaign=social-studio&utm_content=${slug}`;
 
 function parse(file, text) {
   const fm = text.match(/^---\n([\s\S]*?)\n---\n?/);
@@ -55,6 +57,12 @@ function parse(file, text) {
   };
   for (const k of ['slug', 'kind', 'slot', 'date', 'link', 'alt_summary', 'music']) if (!post[k]) problems.push(`${file}: missing ${k}`);
   if (!post.caption) problems.push(`${file}: missing Caption`);
+  if (!post.pin_title) problems.push(`${file}: missing pin_title`);
+  else if (post.pin_title.length > 100) problems.push(`${file}: pin_title over 100 chars`);
+  if (post.kind === 'reel') {
+    if (!post.yt_title) problems.push(`${file}: missing yt_title`);
+    else for (const t of post.yt_title.split('||')) if (t.trim().length > 100) problems.push(`${file}: a yt_title option is over 100 chars`);
+  }
   if (!post.hashtags) problems.push(`${file}: missing Hashtags`);
   else if (post.hashtags.split(/\s+/).length > 5) problems.push(`${file}: more than 5 hashtags`);
   if (!/^Alt text:/m.test(body) && post.kind === 'carousel') problems.push(`${file}: missing per-slide Alt text`);
@@ -88,6 +96,8 @@ for (const p of posts) {
     p.label = `${p.slug} (carousel, ${n} slides)`;
   }
   p.url = `${SITE}${p.link.startsWith('/') ? p.link : '/' + p.link}?${UTM(p.slug)}`;
+  p.urlYt = `${SITE}${p.link.startsWith('/') ? p.link : '/' + p.link}?${UTM(p.slug, 'youtube')}`;
+  p.urlPin = `${SITE}${p.link.startsWith('/') ? p.link : '/' + p.link}?${UTM(p.slug, 'pinterest')}`;
 }
 
 // stories
@@ -131,6 +141,19 @@ for (const p of posts) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_g
 out.push('', 'Per-slide alt text for each carousel is in `copy/<slug>.md`.', '',
   '**How to post a reel (Meta Business Suite):** Create reel (not Create post, which rejects 9:16) → upload the MP4 → paste caption + hashtags → Thumbnail → Upload image (the `-cover.png`) → leave "Search for audio" empty → Schedule. Phone app: More options → Schedule this reel. Reels have no alt-text field.',
   '', '**How to post a carousel:** upload the slide PNGs in order → paste caption + hashtags → Advanced settings → Alt text per slide from `copy/<slug>.md` → add the named music in the app → Schedule.', '');
+out.push('## YouTube Shorts (same reels, no new content)', '',
+  'Upload the same MP4 as a Short. Pick the first title (the others are backups to test). Description = caption + link + #Shorts. Cover: upload the `-cover.png` as the custom thumbnail in YouTube Studio.', '',
+  '| Date | Reel | File | Title options (first = pick) | Description | Link in description | Cover |', '|---|---|---|---|---|---|---|');
+for (const p of reels) {
+  const titles = (p.yt_title || '').split('||').map(t => t.trim()).filter(Boolean).map((t, i) => `${i + 1}. ${t}`).join('<br>');
+  const desc = `${p.caption.replace(/\blink in bio\b\.?/gi, '').trim()}\n\n${p.urlYt}\n\n${p.hashtags} #Shorts`;
+  out.push(`| ${DAY(p.date)} | ${cell(p.label)} | reels/${p.slug}/${p.slug}.mp4 | ${titles.replace(/\|/g, '\\|')} | ${cell(desc)} | ${p.urlYt} | ${p.slug}-cover.png |`);
+}
+out.push('', '## Pinterest (same content, title + link only)', '',
+  'Reels: video pin with the reel cover. Carousels: image pins from the slides (cover first). Description = the Instagram caption. Pick a board that matches the game or topic.', '',
+  '| Date | Post | File(s) | Pin title | Description | Destination link |', '|---|---|---|---|---|---|');
+for (const p of posts) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_gate === 'true' ? ' — launch gate' : ''} | ${cell(p.files)} | ${cell(p.pin_title || '')} | ${cell(p.caption.replace(/\blink in bio\b\.?/gi, '').trim())} | ${p.urlPin} |`);
+out.push('');
 out.push('## Stories', '', 'Text only. Add the sticker natively in the Instagram app; reply to answers by DM the same day.', '');
 for (const s of stories) out.push(`- **${s.date}** — ${s.sticker}: ${s.text}`);
 out.push('', '## Engagement habit', '', '- Reply to every comment the same day.', '- 10 minutes a day of real comments on other board-game accounts.', '- Skip mass follow requests: they add followers who never save or share.', '',

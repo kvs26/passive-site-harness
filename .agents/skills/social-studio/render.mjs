@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Shared social-studio-insta renderer (Instagram only). Usage: node render.mjs <batch-dir> [--only <slug>] [--no-lint]
+// Shared social-studio renderer (Instagram only). Usage: node render.mjs <batch-dir> [--only <slug>] [--no-lint]
 // See README.md in this folder for the batch layout, slide HTML contract and design lint.
 // Design lint (on by default; --no-lint for legacy batches): hook headline present, <=8 words, big enough;
 // no visible text below the floor; word budget. Batch checks: sameness + grid preview (carousels and reels).

@@ -1,11 +1,11 @@
 ---
-name: social-studio-insta
-description: Make a weekly Instagram batch (2 carousels + 2 voiced reels, plus a launch reel in guide-launch weeks, plus daily Story stickers) for a live site's board-game account: trend radar, sourced research, scored hooks, HTML-rendered carousels and HyperFrames reels with a local voice-over, ending in a ready-to-post sheet. Use when asked to "run social-studio-insta", make Instagram posts or reels, or a "social batch".
+name: social-studio
+description: Make a weekly social batch (2 carousels + 2 voiced reels, plus a launch reel in guide-launch weeks, plus daily Story stickers) for a live site's board-game account: trend radar, sourced research, scored hooks, HTML-rendered carousels and HyperFrames reels with a local voice-over, scroll-stopping thumbnails, ending in a ready-to-post sheet with Instagram, YouTube Shorts (catchy titles) and Pinterest (title + link) tables. Use when asked to "run social-studio", make Instagram/YouTube Shorts/Pinterest posts or reels, or a "social batch".
 ---
 
-# Social Studio (Instagram)
+# Social Studio
 
-One batch a week for one Instagram account. **Agent researches, writes, designs and renders; the owner approves and posts.** Quality first: every post teaches or delights with real, sourced facts, and every design is made for that one post.
+One batch a week for one Instagram account. The same content is reused, unchanged, on **YouTube Shorts** (the reels) and **Pinterest** (reels as video pins, carousel slides as image pins). No new content is made for them; the posting sheet only adds a YouTube table (catchy titles) and a Pinterest table (title + link). **Agent researches, writes, designs and renders; the owner approves and posts.** Quality first: every post teaches or delights with real, sourced facts, and every design is made for that one post.
 
 ## Read first, every run
 1. `sites/<slug>/social/profile.md`: goal, audience, voice, weekly content mix, CTA lines, hashtag bank, link targets, reel voice. It overrides anything generic here.
@@ -37,10 +37,10 @@ Slugs: `c1-…`, `c2-…` for carousels, `r1-…`, `r2-…` for reels, `l1-…` 
 | Strategy / fun fact | reel, 60–100 s | Sun |
 | Launch (guide-launch weeks only) | promo reel, 25–45 s, free sample chapter only | launch day |
 
-The profile's mix wins if it differs. Four different games, none covered in the last 4 batches (check the ledger). Any board game is fair; only the Expansion slot needs a site page. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
+The profile's mix wins if it differs. Four different games, none covered in the last 3 batches (check the ledger). Any board game is fair; only the Expansion slot needs a site page. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
 
 ## Hard rules
-- **Owner posts.** No bots, posting APIs or third-party schedulers. The agent never logs in to Instagram; only light, logged-out, text-only reads.
+- **Owner posts** on Instagram, YouTube and Pinterest. No bots, posting APIs or third-party schedulers. The agent never logs in to any of them; only light, logged-out, text-only reads.
 - **Real facts only.** Every claim on a slide, in a caption or in the voice-over has a source link in `copy/<slug>.md`. No invented facts, stats, quotes, poll results or urgency.
 - **Images:** no publisher art (box covers, card art, logos) as an image; names in text are fine. Text lives in HTML, never in AI images. Stock only with a commercial licence, recorded.
 - **Paid guides stay paid:** only the free sample chapter, public facts and free site pages.
@@ -48,6 +48,7 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 - **No repeated layout** in a batch. Shared parts are fine; shared composition is not. Lint failures are design bugs: redesign, never loosen `LIMITS`.
 - **Hook and Concept card before any HTML.**
 - **Stranger-proof:** every hook passes the stranger test (no game jargon a newcomer can't read, unless the picture shows it), and every post has a context line saying what the game is: right after the promise on a reel, slide 2 on a carousel (`references/hooks.md`, `reels.md`, `carousels.md`).
+- **Catchy thumbnails:** every carousel cover and reel cover follows the thumbnail rules in `references/design-playbook.md` (curiosity or payoff in at most 4 big words, one huge focal object, bold colour clash, readable at 130 px). The reel cover is made once at 1080×1920 and reused as the YouTube Shorts and Pinterest cover.
 - **Value rule:** every post leaves the viewer with something usable or shareable without clicking. Never withhold the answer to sell.
 - **Music:** Meta Sound Collection tracks only (from `style-kit/audio/`), logged in `used.md`, no reuse within 3 batches, no seasonal tracks out of season.
 
@@ -63,13 +64,13 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page.
 5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, scored; keep the winner and runner-up. Read `references/hooks.md`.
 6. **Concept cards** → `plan.md`, one per post (hook, promise, focal object, game motif, archetype, palette + type, grid check). No archetype or dominant colour repeated. Read `references/design-playbook.md`.
-7. **Write** captions, slide text, reel scripts, alt text and Stories → `copy/<slug>.md` (front-matter format at the top of `build-post-this.mjs`) and `copy/stories.md`. Read `references/carousels.md`, `references/captions-seo.md`, `references/interactive-and-stories.md`, `references/reels.md` (scripts). Then run `references/writing-rules.md` once on the final text. Facts and numbers never change in that pass.
+7. **Write** captions, slide text, reel scripts, alt text and Stories → `copy/<slug>.md` (front-matter format at the top of `build-post-this.mjs`; include `yt_title` for each reel (3 catchy options, `references/youtube-pinterest.md`) and `pin_title` for every post) and `copy/stories.md`. Read `references/youtube-pinterest.md`, `references/carousels.md`, `references/captions-seo.md`, `references/interactive-and-stories.md`, `references/reels.md` (scripts). Then run `references/writing-rules.md` once on the final text. Facts and numbers never change in that pass.
 8. **Stop 2: plan approval.**
 9. **Build** in parallel subagents (below): carousels per `references/design-playbook.md` + `references/carousels.md`; reels per `references/reels.md` + `references/hyperframes-recipe.md`.
-10. **Render and check:** `node .agents/skills/social-studio-insta/render.mjs <batch-dir>` (lint, sameness, `preview.html`). Fix loop: up to 3 redesign rounds per post; the 3rd round rethinks the concept (less text, another archetype) instead of tweaking; still failing → show the owner.
-11. **Design critique:** one fresh Opus subagent reviews every post with the playbook's critique list and `preview.html`. Apply its fixes, re-render.
+10. **Render and check:** `node .agents/skills/social-studio/render.mjs <batch-dir>` (lint, sameness, `preview.html`). Fix loop: up to 3 redesign rounds per post; the 3rd round rethinks the concept (less text, another archetype) instead of tweaking; still failing → show the owner.
+11. **Design critique:** one fresh Opus subagent reviews every post with the playbook's critique list and `preview.html`. It must also rate every cover 1-5 for "would I stop scrolling?" against the thumbnail rules 9-12; any cover under 4 is redesigned before moving on. Apply its fixes, re-render.
 12. **Final review:** one fresh Opus subagent checks facts against sources, links, safe zones, captions vs spoken words, the value rule and paid-guide content. Fix, then **stop 3**.
-13. **Ship:** `node .agents/skills/social-studio-insta/build-post-this.mjs <batch-dir>` (fix every problem it lists), log music in `audio/used.md`, append the games to `games-covered.md`. Remind the owner of the engagement habit (in `post-this.md`).
+13. **Ship:** `node .agents/skills/social-studio/build-post-this.mjs <batch-dir>` (fix every problem it lists), log music in `audio/used.md`, append the games to `games-covered.md`. Remind the owner of the engagement habit (in `post-this.md`).
 
 ## Subagents and models
 The main session (Opus) keeps the owner touchpoints, `plan.md`, hooks, scripts, all final text and decisions. Give every subagent the site path, the exact files to read, one output file, and "return ≤10 lines". Read its files; never trust a summary for facts.
@@ -92,4 +93,4 @@ Write `sites/<slug>/social/profile.md` (copy the structure of the existing one) 
 - `render.mjs`: carousels → PNGs, lint, sameness, `preview.html` (grid at phone size, every slide, reels). See `README.md`.
 - `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (default speed 0.95; blank lines in the script become `gap_s` pauses, default 1.0 s).
 - `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed, normalised for Instagram.
-- `build-post-this.mjs <batch-dir>`: the posting sheet, built from `copy/`.
+- `build-post-this.mjs <batch-dir>`: the posting sheet (Instagram, YouTube Shorts and Pinterest tables), built from `copy/`.

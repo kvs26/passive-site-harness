@@ -1,4 +1,4 @@
-# Design playbook (social-studio-insta)
+# Design playbook (social-studio)
 
 Read at the Concept card and Design steps. Hooks live in `references/hooks.md`; carousel structure in `references/carousels.md`; reels in `references/reels.md`.
 
@@ -44,6 +44,12 @@ Instagram grid tiles show about 130px wide. Design the thumbnail, then add detai
 6. Faces are not needed. The object is the hero (dice, tile, box silhouette, meeple, number).
 7. Reel covers: key text inside the centre 3:4 crop (the grid shows reels cropped to 3:4).
 8. Covers promise the swipe: hook + arrow or "1 of N" cue, no slow build.
+9. **Catchy test (all covers, Instagram + YouTube + Pinterest):** aim for 4 hook words (8 is the lint cap), a curiosity gap or a concrete payoff, never a topic label ("Catan strategy" fails; "Never trade wood again" passes). Hook type at 140px or more where it fits.
+10. **One loud object:** the focal object fills at least 40% of the cover, shown big and cropped close, in the highest-contrast colour on the cover. A small object floating in a scene fails.
+11. **Colour clash:** hook colour against its backdrop must be a strong pair (for example yellow on deep blue, white on red), and the backdrop must be darker or lighter than the object. Test in greyscale at 130px; the hook and object must both still read.
+12. **Make 3 cover options per post** and keep the one that wins a 130px side-by-side with the batch's other covers (it must pop among them, not blend). Record the pick in the Concept card.
+
+13. **Clickbait is allowed, lies are not.** Covers may use a bold curiosity gap, a shock word, a "you're doing it wrong" or "nobody tells you" angle, a big number or an open question, and may withhold the detail until the post. The video or slides must deliver exactly what the cover implies, with the answer inside (value rule). No invented facts, fake urgency or claims the post doesn't back up.
 
 ## Carousel craft (Instagram)
 
