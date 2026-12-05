@@ -7,7 +7,7 @@ ObjC.import('Vision');
 
 function ocrPage(page) {
   const b = page.boundsForBox(0);
-  const img = page.thumbnailOfSize$forBox($.NSMakeSize(b.size.width * 3, b.size.height * 3), 0);
+  const img = page.thumbnailOfSizeForBox($.NSMakeSize(b.size.width * 3, b.size.height * 3), 0);
   const rep = $.NSBitmapImageRep.imageRepWithData(img.TIFFRepresentation);
   const req = $.VNRecognizeTextRequest.alloc.init;
   req.recognitionLevel = 0;
