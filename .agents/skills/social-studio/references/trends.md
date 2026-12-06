@@ -1,10 +1,10 @@
 # Trend radar
 
-Find what board-game people care about this week and how winning posts present it. Copy the mechanism, never the post. Fetch as text only: no screenshots of our own, no login, no automation. Never dismiss or bypass a login modal; read what loads.
+Find what board-game people care about this week and how winning posts present it. Copy the mechanism, never the post. Fetch as text only: no screenshots of our own, no login, no automation. **Open pages with Playwright first** (the Playwright MCP browser, `context.newPage()`, read the text); curl, fetch_webpage and r.jina.ai are the fallback only. Never dismiss or bypass a login modal; read what loads.
 
 ## Who does what
-- **Sonnet subagent** gathers raw text (lists, titles, counts, links, dates) into `research/trends-raw.md`. No analysis.
-- **Opus** does the teardown and writes `trends.md`.
+- **Subagent** gathers raw text (lists, titles, counts, links, dates) into `research/trends-raw.md`. No analysis.
+- **Main session** does the teardown and writes `trends.md`.
 
 ## 1. Topic trends (what)
 | Source | How | Take |
@@ -14,9 +14,18 @@ Find what board-game people care about this week and how winning posts present i
 | Calendar | next 2–3 weeks | holidays and gift dates, conventions (Essen Spiel, Gen Con), releases and reprints, game anniversaries |
 
 ## 2. Format trends (how)
-1. **Our results first.** From the latest `results.md`, take the top 2 posts by shares and saves. For reels add 3-second hold, average watch time and % watched. Our data outranks anyone else's.
+1. **Our results first.** From the latest `results.md`, take the top 2 posts by shares and saves. For reels add 3-second hold (or YouTube % stayed to watch), average watch time, % viewed and shares per 1,000 views. Our data outranks anyone else's.
 2. **One Instagram read.** Fetch https://www.instagram.com/explore/tags/boardgames/ once, logged out (it redirects to /popular/boardgames/). Take each reel's view count, caption and link.
 3. **Owner examples (optional).** 3–5 reel links or screenshots the owner pastes.
+
+## 2a. Hook research (added 2026-12-06)
+A subagent gathers, as text, the top 15 board-game Shorts/reels of the last 30 days by views. **Use `yt-research.py`** (YouTube API; `search "board game" --short --days 30`, `search "how to play <game>" --short --days 180`) for YouTube, and the Instagram tag page for Instagram. For each: first spoken or on-screen line, format (claim, mistake, number, challenge, how-to), length, views, channel size. The main session tags the hook type and adds the proven ones to the swipe file with the source link. No login; never copy a hook word for word.
+
+## 2b. Topic demand (added 2026-12-06)
+For each shortlisted reel game, read YouTube search autocomplete and the first results page as text for `how to play <game>`, `<game> setup`, `<game> mistakes`, `<game> rules`. Record the suggestions that appear and the view counts of the top 3 results. How-to and trivia topics are chosen from these, not from taste. Log in `trends.md`.
+
+## 2c. Competitor channels (added 2026-12-06)
+List 5–10 board-game channels with a similar size (under about 50k subscribers) or that grew fast, with their best 3 Shorts/reels by views. Record hook, length and thumbnail style (object, text, colour). The main session writes 3 lines: what they share, what we can use, what we won't copy. Refresh monthly; keep the table in `trends/swipe-file.md` under "Competitors".
 
 ## 3. Teardown (5 questions per example)
 Work only from what you can see. Name what you can't (pacing, audio).
@@ -47,10 +56,10 @@ A game that comes up with expansions but has no site page goes into `sites/board
 |---|---|---|---|---|
 
 ## 7. Well-known check (reel games only)
-Reels reach strangers, and strangers only stop for games they have heard of. For each shortlisted reel game:
+Reels reach strangers, and strangers only stop for games they have heard of (owner decision 2026-12-06: reels use famous games: CATAN, Ticket to Ride, Monopoly, Uno, Codenames, Exploding Kittens, Carcassonne, Wingspan and similar; the carousel can use a lesser-known game from the site's top-traffic list). For each shortlisted reel game:
 1. Fetch `https://www.instagram.com/explore/tags/<gamename>/` once, logged out, as text (e.g. `catan`, `tickettoride`, `wingspan`). Note the post count.
 2. **Pass: 50k posts or more.** Under that, don't make a reel for the game: swap it, or use it in a carousel (carousels may use lesser-known games).
-3. If the count can't be read (login wall, no number), mark it "unread" in `plan.md` and in the stop-2 message so the owner can look it up in the app (search → Tags) and reply with the number; until then judge by plain recognisability (would a non-hobbyist know the name?). Never invent a count.
+3. If the count can't be read (login wall, no number), **ask the owner to look it up in the app (search > Tags) and reply with the number**; mark it "unread" in `plan.md` until then. Don't judge by recognisability and never invent a count.
 4. Record game, tag, count and pass/fail in `trends.md`. 50k is a starting threshold; adjust it from `results.md` once reels of different fame have run.
 
 ## Rules

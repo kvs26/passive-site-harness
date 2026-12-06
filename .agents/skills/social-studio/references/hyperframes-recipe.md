@@ -6,6 +6,10 @@ Pinned `npx hyperframes@0.9.52`; no upgrade without the owner's approval (pass o
 
 `sites/board-game-expansion-buyers-guide/social/batches/<id>/reels/<slug>/` is the project folder. It holds `beats.md` (the approved beat table, tail length, music track), `assets/voice.wav`, `assets/transcript.json`, `<slug>.mp4` and `<slug>-cover.png`.
 
+**`init <slug>` must create the folder itself: never `mkdir` the reel folder first** (init refuses a non-empty folder; this cost a workaround on 2026-12-06). Put `script.txt`/tts elsewhere (batch `tts/`) until after init.
+
+**Opening check before render (owner wanted it flashier, 2026-12-06):** snapshot at 0.3, 0.8, 1.5, 2.5 s. Frame at 0.3 s must already show motion in progress (punch-in scale 1.15+, a shake or flash, hook words slamming on), and something must hard-cut or push at about 1.5 s. A calm fade-in or static opening fails; redo it.
+
 ## Commands (run from the batch's `reels/` folder, then inside `<slug>/`)
 
 ```sh

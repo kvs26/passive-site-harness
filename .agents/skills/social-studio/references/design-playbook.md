@@ -50,6 +50,8 @@ Instagram grid tiles show about 130px wide. Design the thumbnail, then add detai
 12. **Make 3 cover options per post** and keep the one that wins a 130px side-by-side with the batch's other covers (it must pop among them, not blend). Record the pick in the Concept card.
 
 13. **Clickbait is allowed, lies are not.** Covers may use a bold curiosity gap, a shock word, a "you're doing it wrong" or "nobody tells you" angle, a big number or an open question, and may withhold the detail until the post. The video or slides must deliver exactly what the cover implies, with the answer inside (value rule). No invented facts, fake urgency or claims the post doesn't back up.
+14. **Reaction-thumbnail look (reels; owner decision 2026-12-06):** no face needed. One huge object (die, card, token, tile), a hand-drawn red or yellow arrow or circle on the exact spot of the problem, and 2-4 giant words that ask or accuse ("YOU LOSE HERE", "WRONG?", "7 MISTAKES"). The colours clash on purpose. Clean and polite covers did not stop the scroll; the YouTube Quacks Short got 75% swipe-away and 1.3K views from the feed with a calm cover.
+15. **Match the title.** The cover words and the YouTube title are written as a pair: the cover asks or accuses, the title carries the keyword and the promise. They never repeat each other word for word.
 
 ## Carousel craft (Instagram)
 
@@ -105,7 +107,7 @@ Generic dice (d6 faces), hex tiles in neutral terrain colours, meeples, cubes, c
 - Sends beat likes: at least 2 of the 4 posts are built to be sent (identity callout, "send to whoever owns X", a debate).
 - Stories every day, one sticker each: see `references/interactive-and-stories.md`.
 
-## Design critique pass (fresh subagent, Opus, before the owner sees it)
+## Design critique pass (fresh subagent, before the owner sees it)
 
 For every post, answer yes/no with one line of evidence, and list fixes:
 1. Squint test at 130px (grid tile): can you read the hook and name the focal object?

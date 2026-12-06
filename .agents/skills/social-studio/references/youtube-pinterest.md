@@ -3,12 +3,14 @@
 No new content. Reels go to YouTube Shorts unchanged; every reel and carousel goes to Pinterest unchanged. Only titles are new. Captions, hashtags and files come from the Instagram copy.
 
 ## YouTube Shorts title (`yt_title` in `copy/<slug>.md`, reels only)
-Give 3 options separated by ` || `; the first is the pick. Each one:
+YouTube is a first-class channel (owner decision 2026-12-06): the title matters as much as the hook. Give **5 options** separated by ` || `; the first is the pick, the owner chooses at plan approval. Each one:
 - 100 characters or fewer, ideally 40-60 so it is not cut off on a phone.
-- Opens with the curiosity, number or surprise, not the game name alone. The game name still appears (search).
-- Catchy but true: bold clickbait is fine (curiosity gap, shock word, "you're doing it wrong"), but the video must deliver exactly what the title promises. No invented stats, no fake urgency, no more than one emoji.
-- Three different mechanisms across the options: a surprising fact ("The $1 mistake that ends every Catan game"), a challenge/question ("Can you spot the losing move in Catan?"), a payoff promise ("Win Catan with one trade rule").
+- Has the search keyword (game name, "how to play/set up/win") in the first 40 characters, and a curiosity or payoff word. Bold clickbait is fine, but the video must deliver exactly what the title promises.
+- Built from different templates: "You've Been Playing X Wrong (Setup Mistake)", "How To Play X in 60 Seconds", "X: The Mistake That Loses You The Game", "Can You Spot The Losing Move in X?", "Win X With One Trade Rule", "Nobody Tells You This About X".
+- No invented stats, no fake urgency, at most one emoji. Never repeats the cover words word for word (`design-playbook.md` rule 15).
 - Passes the stranger test (no unexplained jargon).
+How-to reels: the title is the search phrase ("How To Set Up CATAN (60 Seconds)").
+Studio settings per upload: set the audience to "not made for kids", add the game name as a tag, put the site link in the first line of the description.
 Description = the Instagram caption (without "link in bio") plus the site link and `#Shorts`. The posting sheet builds it.
 
 ## Pinterest title (`pin_title` in `copy/<slug>.md`, every post)

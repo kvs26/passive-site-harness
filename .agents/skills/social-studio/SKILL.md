@@ -1,6 +1,6 @@
 ---
 name: social-studio
-description: Make a weekly social batch (2 carousels + 2 voiced reels, plus a launch reel in guide-launch weeks, plus daily Story stickers) for a live site's board-game account: trend radar, sourced research, scored hooks, HTML-rendered carousels and HyperFrames reels with a local voice-over, scroll-stopping thumbnails, ending in a ready-to-post sheet with Instagram, YouTube Shorts (catchy titles) and Pinterest (title + link) tables. Use when asked to "run social-studio", make Instagram/YouTube Shorts/Pinterest posts or reels, or a "social batch".
+description: Make a weekly social batch (1 interactive carousel + 3 voiced reels: trivia, strategy, how-to; plus a launch reel in guide-launch weeks, plus daily Story stickers) for a live site's board-game account: trend and hook research, sourced facts, scored claim-first hooks, HTML-rendered carousels and HyperFrames reels with a local voice-over, clickbait-but-true thumbnails and YouTube titles, ending in a ready-to-post sheet with Instagram, YouTube Shorts (5 title options) and Pinterest (title + link) tables. Use when asked to "run social-studio", make Instagram/YouTube Shorts/Pinterest posts or reels, or a "social batch".
 ---
 
 # Social Studio
@@ -26,18 +26,21 @@ sites/<slug>/social/
     instagram/<slug>/slide-NN.html -> .png      reels/<slug>/ (HyperFrames project, script.txt, tts/, <slug>.mp4, <slug>-cover.png, beats.md)
     preview.html  post-this.md  results.md
 ```
-Slugs: `c1-…`, `c2-…` for carousels, `r1-…`, `r2-…` for reels, `l1-…` for the launch reel.
+Slugs: `c1-…` for the carousel, `r1-…`, `r2-…`, `r3-…` for reels, `l1-…` for the launch reel.
+
+## Owner decisions, 2026-12-06 (from the first YouTube/Instagram numbers)
+The first reels lost about 75% of viewers in the opening and had no shares. Changes: reels are one idea each and shorter (trivia 25–40 s, strategy 35–50 s, how-to 45–75 s, complete in itself); claim-first hooks in 2 s; full motion design on the first 3 s; faster voice (1.05, pauses 0.4 s); famous games for reels (the carousel may use a top-traffic site game); clickbait-but-true covers and 5 YouTube title options per reel (YouTube is as important as Instagram); one carousel only; hook, topic-demand and competitor research added to the trend step; results track retention, shares per 1,000 views and hook type. Details are in the references.
 
 ## The week
 | Slot | Format | Day |
 |---|---|---|
-| Expansion | carousel, deep (8–10 slides), links to its site page | Mon |
-| Trivia / history | reel, 45–70 s | Wed |
-| Interactive | carousel (6–8 slides): guess, this-or-that, rate, spot the mistake | Fri |
-| Strategy / fun fact | reel, 60–100 s | Sun |
+| Interactive | carousel (6–8 slides): guess, this-or-that, rate, spot the mistake; may use a top-traffic site game and link to its page | Fri |
+| Trivia / history | reel, 25–40 s, famous game | Mon |
+| Strategy / rule fix | reel, 35–50 s, famous game | Wed |
+| How-to | reel, 45–75 s, famous game, complete in itself, search-phrase title | Sun |
 | Launch (guide-launch weeks only) | promo reel, 25–45 s, free sample chapter only | launch day |
 
-The profile's mix wins if it differs. Four different games, none covered in the last 3 batches (check the ledger). Any board game is fair; only the Expansion slot needs a site page. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
+The profile's mix wins if it differs. Four different games, none covered in the last 3 batches (check the ledger). Reel games must be well known (check below); the carousel may use any game. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
 
 ## Hard rules
 - **Owner posts** on Instagram, YouTube and Pinterest. No bots, posting APIs or third-party schedulers. The agent never logs in to any of them; only light, logged-out, text-only reads.
@@ -47,10 +50,10 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 - **One game per post; the design looks like that game** (its setting, mood and mechanism, drawn with our own parts).
 - **No repeated layout** in a batch. Shared parts are fine; shared composition is not. Lint failures are design bugs: redesign, never loosen `LIMITS`.
 - **Hook and Concept card before any HTML.**
-- **Stranger-proof:** every hook passes the stranger test (no game jargon a newcomer can't read, unless the picture shows it), and every post has a context line saying what the game is: right after the promise on a reel, slide 2 on a carousel (`references/hooks.md`, `reels.md`, `carousels.md`).
+- **Stranger-proof:** every hook passes the stranger test (no game jargon a newcomer can't read, unless the picture shows it), and every post has a context line saying what the game is: after the first payoff on a reel (never before the hook; the on-screen game kicker covers the first seconds), slide 2 on a carousel (`references/hooks.md`, `reels.md`, `carousels.md`).
 - **Catchy thumbnails:** every carousel cover and reel cover follows the thumbnail rules in `references/design-playbook.md` (curiosity or payoff in at most 4 big words, one huge focal object, bold colour clash, readable at 130 px). The reel cover is made once at 1080×1920 and reused as the YouTube Shorts and Pinterest cover.
 - **Value rule:** every post leaves the viewer with something usable or shareable without clicking. Never withhold the answer to sell.
-- **Music:** Meta Sound Collection tracks only (from `style-kit/audio/`), logged in `used.md`, no reuse within 3 batches, no seasonal tracks out of season.
+- **Music:** tracks from `style-kit/audio/<mood>/` only (**YouTube Audio Library only, owner-downloaded, "Attribution not required"; no Meta Sound Collection tracks**, they risk Content ID claims on the cross-posted Shorts), logged in `style-kit/audio/used.md` (create it with header `| Batch | Post | Track | Mood | Source |` on first use; the old Meta-era log was deleted 2026-12-06) with source and licence, no reuse within 3 batches, no seasonal tracks out of season. Files are named `Artist - Title.mp3`. **Stock check before every batch's build:** for each reel pick the mood, count the tracks not used in the last 3 batches; if a mood has fewer than 2 free tracks (or none fits the reel's feel), stop and ask the owner to download more before building. Say: the folder to drop them in (`sites/<slug>/social/style-kit/audio/<mood>/`), how many, the feel, and the exact YouTube Audio Library filters (Studio > Audio Library > Music; filter Genre, Mood, Duration 1-3 min, and tick "Attribution not required"). Library moods are Bright, Calm, Dark, Dramatic, Funky, Happy, Inspirational, Romantic, Sad, Angry; genres include Cinematic, Electronic, Ambient, Pop, Hip Hop, Jazz, Classical. Map them to our folders (suspenseful = Dark or Dramatic, quirky = Funky, playful = Happy, uplifting = Inspirational, chill = Calm). Prefer YouTube Audio Library tracks, so Shorts cross-posting is safe; record the source in `used.md`. Never reuse a track early or use an unlogged one.
 
 ## Owner touchpoints (only these three)
 1. **Kickoff** (one message, at the start, before any work): results screenshots for the last batch (or "skip"); is a guide launching this week (game, date, are the page, sample and checkout live)?; batch start date (default: next Monday); any games wanted or banned; optional: 3–5 reel links that caught their eye. Then work without further questions until stop 2.
@@ -59,40 +62,42 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 
 ## Steps
 1. **Results** → `batches/<prev>/results.md`: a per-post table (views, reach, saves, shares, comments, follows, profile visits; reels add 3-second hold, average watch time, % watched), follower vs non-follower share, and "what to steer" (3 bullets). Add the post results to `site-gaps.md` rows. Skip if the owner skips.
-2. **Trend radar** → `trends.md`. Read `references/trends.md`.
-3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights (family, party, strategy, co-op). **Well-known check for reel games:** read each shortlisted reel game's Instagram tag page (`references/trends.md` §7); a game under 50k posts doesn't get a reel (swap it, or use it for a carousel). A count the agent can't read goes to the owner at stop 2. Log games with expansions but no site page in `site-gaps.md`.
-4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page.
-5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, scored; keep the winner and runner-up. Read `references/hooks.md`.
+2. **Trend radar** → `trends.md`: topics, formats, **hook research, topic demand (YouTube search), competitor channels**. Read `references/trends.md`.
+3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights. **Reel games must be famous** (CATAN, Ticket to Ride, Monopoly, Uno, Codenames and similar), chosen by topic demand; the carousel picks from the Google + Bing top-traffic table in `profile.md` (Dune: Imperium, Aeons End, Dominion, Carcassonne, Spirit Island and the like). **Well-known check for reel games:** read each shortlisted reel game's Instagram tag page (`references/trends.md` §7); a game under 50k posts doesn't get a reel. **A tag count the agent can't read is never guessed or judged by recognisability: ask the owner to look it up in the Instagram app (search > Tags) and reply with the number, at the stop-2 message (or earlier, at kickoff, if the shortlist is known).** Log games with expansions but no site page in `site-gaps.md`.
+4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page. **Always use Playwright (the Playwright MCP browser, `context.newPage()`) to open sources first**: publisher game pages, rulebook PDF links, Instagram tag pages, YouTube pages; curl, fetch_webpage and r.jina.ai are only a fallback when Playwright can't load the page (they often return HTML instead of the PDF, or a login wall). Rules facts come from the publisher's **official rulebook PDF**, not only Wikipedia: on the game's page read the `a[href*=".pdf"]` links, download the PDF and extract the text with macOS JXA/PDFKit (`ObjC.import('Quartz')`, `PDFDocument`, `page.string`). If Playwright hits a Cloudflare or similar checkbox, ask the owner to approve it in the browser, then continue.
+5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, claim-first for reels, scored with the reel hook test; the owner sees the top 2 at stop 2. Read `references/hooks.md`.
 6. **Concept cards** → `plan.md`, one per post (hook, promise, focal object, game motif, archetype, palette + type, grid check). No archetype or dominant colour repeated. Read `references/design-playbook.md`.
-7. **Write** captions, slide text, reel scripts, alt text and Stories → `copy/<slug>.md` (front-matter format at the top of `build-post-this.mjs`; include `yt_title` for each reel (3 catchy options, `references/youtube-pinterest.md`) and `pin_title` for every post) and `copy/stories.md`. Read `references/youtube-pinterest.md`, `references/carousels.md`, `references/captions-seo.md`, `references/interactive-and-stories.md`, `references/reels.md` (scripts). Then run `references/writing-rules.md` once on the final text. Facts and numbers never change in that pass.
+7. **Write** captions, slide text, reel scripts, alt text and Stories → `copy/<slug>.md` (front-matter format at the top of `build-post-this.mjs`; include `yt_title` for each reel (5 options, `references/youtube-pinterest.md`) and `pin_title` for every post) and `copy/stories.md`. Read `references/youtube-pinterest.md`, `references/carousels.md`, `references/captions-seo.md`, `references/interactive-and-stories.md`, `references/reels.md` (scripts). Then run `references/writing-rules.md` once on the final text. Facts and numbers never change in that pass.
 8. **Stop 2: plan approval.**
 9. **Build** in parallel subagents (below): carousels per `references/design-playbook.md` + `references/carousels.md`; reels per `references/reels.md` + `references/hyperframes-recipe.md`.
 10. **Render and check:** `node .agents/skills/social-studio/render.mjs <batch-dir>` (lint, sameness, `preview.html`). Fix loop: up to 3 redesign rounds per post; the 3rd round rethinks the concept (less text, another archetype) instead of tweaking; still failing → show the owner.
-11. **Design critique:** one fresh Opus subagent reviews every post with the playbook's critique list and `preview.html`. It must also rate every cover 1-5 for "would I stop scrolling?" against the thumbnail rules 9-12; any cover under 4 is redesigned before moving on. Apply its fixes, re-render.
-12. **Final review:** one fresh Opus subagent checks facts against sources, links, safe zones, captions vs spoken words, the value rule and paid-guide content. Fix, then **stop 3**.
+11. **Design critique:** one fresh subagent reviews every post with the playbook's critique list and `preview.html`. It must also rate every cover 1-5 for "would I stop scrolling?" against the thumbnail rules 9-12; any cover under 4 is redesigned before moving on. Apply its fixes, re-render.
+12. **Final review:** one fresh subagent checks facts against sources, links, safe zones, captions vs spoken words, the value rule and paid-guide content. Fix, then **stop 3**.
 13. **Ship:** `node .agents/skills/social-studio/build-post-this.mjs <batch-dir>` (fix every problem it lists), log music in `audio/used.md`, append the games to `games-covered.md`. Remind the owner of the engagement habit (in `post-this.md`).
 
 ## Subagents and models
-The main session (Opus) keeps the owner touchpoints, `plan.md`, hooks, scripts, all final text and decisions. Give every subagent the site path, the exact files to read, one output file, and "return ≤10 lines". Read its files; never trust a summary for facts.
+Owner decision 2026-12-06: every subagent uses the **same model as the main session** (do not set a different model when launching one; no Opus/Sonnet split). Try it that way first; if build quality drops, the owner will say which step to move to a stronger model. The main session keeps the owner touchpoints, `plan.md`, hooks, scripts, all final text and decisions. Give every subagent the site path, the exact files to read, one output file, and "return ≤10 lines". Read its files; never trust a summary for facts.
 
 | Work | Who |
 |---|---|
-| Trend gathering (BGG, Reddit, Instagram tag page as text) → `research/trends-raw.md` | 1 Sonnet subagent |
-| Research facts, per 2 games | Opus subagents (or the main session) |
-| One carousel: design → render → view every slide at full size → fix | 1 Opus subagent per carousel, given only its Concept card, copy, the kit and the list of archetypes/palettes already taken |
-| One reel: voice → transcribe → build → check → render → mix → cover | 1 Opus subagent per reel |
-| Design critique; final review | 1 fresh Opus subagent each |
-| Re-render or fix render errors without changing the design | Sonnet subagent |
+| Trend gathering (BGG, Reddit, YouTube, Instagram tag page as text) → `research/trends-raw.md` | 1 subagent |
+| Research facts, per 2 games | subagents (or the main session) |
+| One carousel: design → render → view every slide at full size → fix | 1 subagent per carousel, given only its Concept card, copy, the kit and the list of archetypes/palettes already taken |
+| One reel: voice → transcribe → build → check → render → mix → cover | 1 subagent per reel |
+| Design critique; final review | 1 fresh subagent each (never the one that built the post) |
+| Re-render or fix render errors without changing the design | subagent |
 
-If a Sonnet subagent hits a creative call (text won't fit, layout breaks, motion needs a new idea), it stops and reports; Opus decides. Opus views every Sonnet-built output before the owner does.
+If a subagent hits a creative call (text won't fit, layout breaks, motion needs a new idea) while only re-rendering or fixing, it stops and reports; the main session decides. The main session views every built output before the owner does.
 
 ## First run for a new site
 Write `sites/<slug>/social/profile.md` (copy the structure of the existing one) and get it approved. Build the brand kit: a fresh trend check, then a palette bank (10–14 colours in 5–6 palettes), a font bank (6–8 pairings), the constants (wordmark, mark, safe zones) and SVG `parts/`, saved to `style-kit/kit.json`. Render a proof sheet of 6 covers that look nothing alike but share the kit; the owner approves. Set up the TTS venv (see `voice.sh`).
 
 ## Tools in this folder
+- `yt-research.py`: YouTube Data API v3 (key `YOUTUBE_API_KEY` in the repo `.env`, never printed). `python3 .agents/skills/social-studio/yt-research.py search "how to play <game>" --short --days 180 --max 10` lists views, likes, comments, length, channel, date, id and title, sorted by views; `stats <id> ...` checks videos (1 quota unit; a search costs 100 of 10,000 a day). Use it for the hook research, topic demand and competitor steps instead of scraping YouTube pages. Also usable: `yt-dlp` (installed) for captions/metadata of a single video.
 - `render.mjs`: carousels → PNGs, lint, sameness, `preview.html` (grid at phone size, every slide, reels). See `README.md`.
-- `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (default speed 0.95; blank lines in the script become `gap_s` pauses, default 1.0 s).
+- `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (profile speed 1.05; blank lines in the script become `gap_s` pauses, pass 0.4).
 - `voice-gemini.sh <script.txt> <out-dir> [speed]`: the Google option, Gemini 3.8 Flash TTS with voice Charon → `voice.wav` (default speed 1.0). One API call for the whole script (steadier pitch than per-block calls), blank lines become `<long pause>` (the model picks the length, so beat gaps are not exact), the end-of-audio noise burst is cut, and the last response is cached. Needs internet and `GEMINI_API_KEY`; free tier is about 10 calls a day. Other voice: `GEMINI_TTS_VOICE=Kore`. Helper: `gemini_tts.py`.
 - **Which voice engine: ask the owner every time** before any reel's voice step (use AskUserQuestion; the reel subagent can't ask, so the main session asks first and passes the answer): (1) **Gemini · Charon** (`voice-gemini.sh`): steadier voice in one call, internet and a daily quota, approximate pauses; (2) **Ming · UK_George** (`voice.sh`): local, exact 1.0 s beat gaps, no quota. Use one engine per reel; never mix them inside a reel. Check the output's end for glitches and the names for mispronunciations whichever engine is chosen.
 - `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed, normalised for Instagram.
+- `beats.py <track> [start_s] [length_s]`: librosa beat and onset times of a music track, so hook cuts and the payoff land on the beat (install librosa in the TTS venv).
 - `build-post-this.mjs <batch-dir>`: the posting sheet (Instagram, YouTube Shorts and Pinterest tables), built from `copy/`.

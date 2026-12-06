@@ -10,7 +10,7 @@
 //   slides: 9                          (carousels)       music: Track name (mood)
 //   alt_summary: 1-3 sentences          launch_gate: false (true = post only after the product is live)
 //   pin_title: Pinterest title (all posts, <=100 chars)
-//   yt_title: option 1 || option 2 || option 3   (reels only; catchy YouTube Shorts titles, <=100 chars each)
+//   yt_title: option 1 || option 2 || ... option 5   (reels only; catchy YouTube Shorts titles, <=100 chars each)
 //   ai_label: false
 //   ---
 //   Caption:
