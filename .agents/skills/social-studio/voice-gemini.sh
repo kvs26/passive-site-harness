@@ -2,7 +2,7 @@
 # Usage: sh voice-gemini.sh <script.txt> <out-dir> [speed]
 # Reel voice-over with Gemini 3.8 Flash TTS, voice Charon (the Google option; voice.sh is the local Ming option).
 # Writes <out-dir>/voice.wav (44.1 kHz mono), same shape as voice.sh, so the rest of the reel build is unchanged.
-#   speed: default 1.0 (applied with ffmpeg atempo, pitch kept).
+#   speed: default 1.1 (applied with ffmpeg atempo, pitch kept; owner decision 2026-12-07, don't go above 1.15).
 # Differences from voice.sh:
 #   - ONE API call for the whole script (blocks sent separately gave a different pitch per block).
 #   - Blank lines become "<long pause>" tags. The model chooses the pause length (usually shorter or longer than
@@ -14,7 +14,7 @@
 #   - Other voice: GEMINI_TTS_VOICE=Kore sh voice-gemini.sh ...
 # Then run `npx hyperframes@0.9.52 transcribe <out-dir>/voice.wav --json` for word timings.
 set -e
-txt="$1"; out="$2"; speed="${3:-1.0}"
+txt="$1"; out="$2"; speed="${3:-1.1}"
 [ -f "$txt" ] && [ -n "$out" ] || { echo "usage: voice-gemini.sh <script.txt> <out-dir> [speed]" >&2; exit 1; }
 here="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$out"

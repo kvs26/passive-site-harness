@@ -107,6 +107,20 @@ Generic dice (d6 faces), hex tiles in neutral terrain colours, meeples, cubes, c
 - Sends beat likes: at least 2 of the 4 posts are built to be sent (identity callout, "send to whoever owns X", a debate).
 - Stories every day, one sticker each: see `references/interactive-and-stories.md`.
 
+## Layout QA pass (once per post, inspector then fixer)
+
+The inspector (fresh subagent, edits nothing) views each carousel slide at full size and each reel at a snapshot every 1 s plus every caption change and beat (`npx hyperframes@0.9.52 snapshot --at t1,t2,...` writes `contact-sheet-N.jpg`; view each at full size). For every defect it records `post · slide or time · element · defect · exact fix` in `<batch-dir>/layout-qa.md`. Look for:
+1. **Collisions:** text on text, text on a focal object or label, a label covering the thing it names, captions overlapping on-screen text or the game kicker.
+2. **Clipping:** any text, shape or board cut by an edge, a card, or a neighbour's `overflow`; a headline that wrapped to a line the box hides.
+3. **Margins:** at least 60 px from the left and right edges for key text; equal left and right margins on centred blocks; no block touching another (gap of at least 24 px).
+4. **Alignment:** left edges of stacked text share one x; centred things share one centre line; baseline of a row of items matches; spacing between repeated items is equal; numbers or icons sit on the same line as their text.
+5. **Safe zones:** key text inside the 80% title-safe box and above y = 1248 on reels; nothing important under the Instagram UI.
+6. **Scale:** text not under the size floor; a focal object not tiny or lost in empty space; no empty band at the top or bottom.
+7. **Timing:** two elements that should never share a frame (an exiting caption group and the next one, a label and the move that hides it) overlapping in the same frame.
+8. **Contrast:** any text that disappears on its background at phone size.
+
+The fixer (a different fresh subagent) applies every item, re-renders, re-mixes a reel with the same music track and start, views the fixed frames, and marks each line `fixed` or `still open: <why>`. It never redesigns; a defect that needs a new layout is reported, not invented. The loop runs once.
+
 ## Design critique pass (fresh subagent, before the owner sees it)
 
 For every post, answer yes/no with one line of evidence, and list fixes:

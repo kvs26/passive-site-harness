@@ -29,16 +29,22 @@ sites/<slug>/social/
 Slugs: `c1-…` for the carousel, `r1-…`, `r2-…`, `r3-…` for reels, `l1-…` for the launch reel.
 
 ## Owner decisions, 2026-12-06 (from the first YouTube/Instagram numbers)
-The first reels lost about 75% of viewers in the opening and had no shares. Changes: reels are one idea each and shorter (trivia 25–40 s, strategy 35–50 s, how-to 45–75 s, complete in itself); claim-first hooks in 2 s; full motion design on the first 3 s; faster voice (1.05, pauses 0.4 s); famous games for reels (the carousel may use a top-traffic site game); clickbait-but-true covers and 5 YouTube title options per reel (YouTube is as important as Instagram); one carousel only; hook, topic-demand and competitor research added to the trend step; results track retention, shares per 1,000 views and hook type. Details are in the references.
+The first reels lost about 75% of viewers in the opening and had no shares. Changes: reels are one idea each (the 2026-12-07 decision below sets their length: 55–120 s); claim-first hooks in 2 s; full motion design on the first 3 s; faster voice (pauses 0.4 s); famous games for reels (the carousel may use a top-traffic site game); clickbait-but-true covers and 5 YouTube title options per reel (YouTube is as important as Instagram); one carousel only; hook, topic-demand and competitor research added to the trend step; results track retention, shares per 1,000 views and hook type. Details are in the references.
+
+## Owner decisions, 2026-12-07
+1. **Reel length: never under 55 s, never over 120 s** (final mp4 measured with `ffprobe`; a reel outside the band fails). Still one idea per reel and a 2 s hook; the extra time goes to a second example, the "why it matters" beat and a mid-reel re-hook, never to padding or slow beats.
+2. **Music louder:** most people watch on a TV or a phone speaker without headphones. The music bed in `add-audio.sh` is now 0.28 (about 11 dB under the voice, was 0.14); the voice stays at -16 LUFS.
+3. **One layout QA loop per post, then stop:** after the build, a fresh *inspector* subagent finds alignment, margin and collision bugs and writes a report; a different *fixer* subagent corrects them. No second inspection round. The owner then reviews and asks for changes one by one. The facts check (final review) is the same one-time loop: check, fix, done.
+4. **Gemini · Charon default speed is 1.1** (was 1.0). Ming keeps the profile speed 1.05. Don't go above 1.15.
 
 ## The week
 | Slot | Format | Day |
 |---|---|---|
 | Interactive | carousel (6–8 slides): guess, this-or-that, rate, spot the mistake; may use a top-traffic site game and link to its page | Fri |
-| Trivia / history | reel, 25–40 s, famous game | Mon |
-| Strategy / rule fix | reel, 35–50 s, famous game | Wed |
-| How-to | reel, 45–75 s, famous game, complete in itself, search-phrase title | Sun |
-| Launch (guide-launch weeks only) | promo reel, 25–45 s, free sample chapter only | launch day |
+| Trivia / history | reel, 55–75 s, famous game | Mon |
+| Strategy / rule fix | reel, 55–90 s, famous game | Wed |
+| How-to | reel, 60–120 s, famous game, complete in itself, search-phrase title | Sun |
+| Launch (guide-launch weeks only) | promo reel, 55–75 s, free sample chapter only | launch day |
 
 The profile's mix wins if it differs. Four different games, none covered in the last 3 batches (check the ledger). Reel games must be well known (check below); the carousel may use any game. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
 
@@ -70,10 +76,11 @@ The profile's mix wins if it differs. Four different games, none covered in the 
 7. **Write** captions, slide text, reel scripts, alt text and Stories → `copy/<slug>.md` (front-matter format at the top of `build-post-this.mjs`; include `yt_title` for each reel (5 options, `references/youtube-pinterest.md`) and `pin_title` for every post) and `copy/stories.md`. Read `references/youtube-pinterest.md`, `references/carousels.md`, `references/captions-seo.md`, `references/interactive-and-stories.md`, `references/reels.md` (scripts). Then run `references/writing-rules.md` once on the final text. Facts and numbers never change in that pass.
 8. **Stop 2: plan approval.**
 9. **Build** in parallel subagents (below): carousels per `references/design-playbook.md` + `references/carousels.md`; reels per `references/reels.md` + `references/hyperframes-recipe.md`.
-10. **Render and check:** `node .agents/skills/social-studio/render.mjs <batch-dir>` (lint, sameness, `preview.html`). Fix loop: up to 3 redesign rounds per post; the 3rd round rethinks the concept (less text, another archetype) instead of tweaking; still failing → show the owner.
-11. **Design critique:** one fresh subagent reviews every post with the playbook's critique list and `preview.html`. It must also rate every cover 1-5 for "would I stop scrolling?" against the thumbnail rules 9-12; any cover under 4 is redesigned before moving on. Apply its fixes, re-render.
-12. **Final review:** one fresh subagent checks facts against sources, links, safe zones, captions vs spoken words, the value rule and paid-guide content. Fix, then **stop 3**.
-13. **Ship:** `node .agents/skills/social-studio/build-post-this.mjs <batch-dir>` (fix every problem it lists), log music in `audio/used.md`, append the games to `games-covered.md`. Remind the owner of the engagement habit (in `post-this.md`).
+10. **Render and check:** `node .agents/skills/social-studio/render.mjs <batch-dir>` (lint, sameness, `preview.html`). Fix loop: up to 3 redesign rounds per post; the 3rd round rethinks the concept (less text, another archetype) instead of tweaking; still failing → show the owner. Reels also pass the length gate: final mp4 between 55 and 120 s.
+11. **Layout QA loop (once per post, no repeat):** (a) one fresh **inspector** subagent per batch looks at every carousel slide and, for each reel, a snapshot sheet (every 1 s plus each caption change and each beat) and the reel's cover, using the "Layout QA pass" list in `references/design-playbook.md`; it edits nothing and writes `<batch-dir>/layout-qa.md` (per post: time or slide, element, defect, exact fix). (b) A different fresh **fixer** subagent per post applies every listed fix (HyperFrames project or slide HTML), re-renders, re-mixes the reel with the same track and start, views the fixed frames and appends `fixed` or `still open: <why>` to each line. Then stop: no second inspection. Leftovers go to the owner as caveats at stop 3. If a fix needs a creative call, the fixer reports it and the main session decides.
+12. **Design critique:** one fresh subagent reviews every post with the playbook's critique list and `preview.html`. It must also rate every cover 1-5 for "would I stop scrolling?" against the thumbnail rules 9-12; any cover under 4 is redesigned before moving on. Apply its fixes, re-render; this does not reopen the layout QA loop.
+13. **Final review (the one-time facts loop):** one fresh subagent checks facts against sources, links, safe zones, captions vs spoken words, the value rule and paid-guide content. Fix once, no second review, then **stop 3**. After stop 3 the owner gives feedback and asks for changes one at a time.
+14. **Ship:** `node .agents/skills/social-studio/build-post-this.mjs <batch-dir>` (fix every problem it lists), log music in `audio/used.md`, append the games to `games-covered.md`. Remind the owner of the engagement habit (in `post-this.md`).
 
 ## Subagents and models
 Owner decision 2026-12-06: every subagent uses the **same model as the main session** (do not set a different model when launching one; no Opus/Sonnet split). Try it that way first; if build quality drops, the owner will say which step to move to a stronger model. The main session keeps the owner touchpoints, `plan.md`, hooks, scripts, all final text and decisions. Give every subagent the site path, the exact files to read, one output file, and "return ≤10 lines". Read its files; never trust a summary for facts.
@@ -84,6 +91,8 @@ Owner decision 2026-12-06: every subagent uses the **same model as the main sess
 | Research facts, per 2 games | subagents (or the main session) |
 | One carousel: design → render → view every slide at full size → fix | 1 subagent per carousel, given only its Concept card, copy, the kit and the list of archetypes/palettes already taken |
 | One reel: voice → transcribe → build → check → render → mix → cover | 1 subagent per reel |
+| Layout QA: inspect (read-only) | 1 fresh inspector for the batch (never a builder) |
+| Layout QA: fix | 1 fresh fixer per post (never the builder or the inspector) |
 | Design critique; final review | 1 fresh subagent each (never the one that built the post) |
 | Re-render or fix render errors without changing the design | subagent |
 
@@ -96,8 +105,8 @@ Write `sites/<slug>/social/profile.md` (copy the structure of the existing one) 
 - `yt-research.py`: YouTube Data API v3 (key `YOUTUBE_API_KEY` in the repo `.env`, never printed). `python3 .agents/skills/social-studio/yt-research.py search "how to play <game>" --short --days 180 --max 10` lists views, likes, comments, length, channel, date, id and title, sorted by views; `stats <id> ...` checks videos (1 quota unit; a search costs 100 of 10,000 a day). Use it for the hook research, topic demand and competitor steps instead of scraping YouTube pages. Also usable: `yt-dlp` (installed) for captions/metadata of a single video.
 - `render.mjs`: carousels → PNGs, lint, sameness, `preview.html` (grid at phone size, every slide, reels). See `README.md`.
 - `voice.sh <script.txt> <out-dir> [speed] [gap_s]`: the profile's voice → `voice.wav` (profile speed 1.05; blank lines in the script become `gap_s` pauses, pass 0.4).
-- `voice-gemini.sh <script.txt> <out-dir> [speed]`: the Google option, Gemini 3.8 Flash TTS with voice Charon → `voice.wav` (default speed 1.0). One API call for the whole script (steadier pitch than per-block calls), blank lines become `<long pause>` (the model picks the length, so beat gaps are not exact), the end-of-audio noise burst is cut, and the last response is cached. Needs internet and `GEMINI_API_KEY`; free tier is about 10 calls a day. Other voice: `GEMINI_TTS_VOICE=Kore`. Helper: `gemini_tts.py`.
+- `voice-gemini.sh <script.txt> <out-dir> [speed]`: the Google option, Gemini 3.8 Flash TTS with voice Charon → `voice.wav` (default speed 1.1). One API call for the whole script (steadier pitch than per-block calls), blank lines become `<long pause>` (the model picks the length, so beat gaps are not exact), the end-of-audio noise burst is cut, and the last response is cached. Needs internet and `GEMINI_API_KEY`; free tier is about 10 calls a day. Other voice: `GEMINI_TTS_VOICE=Kore`. Helper: `gemini_tts.py`.
 - **Which voice engine: ask the owner every time** before any reel's voice step (use AskUserQuestion; the reel subagent can't ask, so the main session asks first and passes the answer): (1) **Gemini · Charon** (`voice-gemini.sh`): steadier voice in one call, internet and a daily quota, approximate pauses; (2) **Ming · UK_George** (`voice.sh`): local, exact 1.0 s beat gaps, no quota. Use one engine per reel; never mix them inside a reel. Check the output's end for glitches and the names for mispronunciations whichever engine is chosen.
-- `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed, normalised for Instagram.
+- `add-audio.sh <reel.mp4> <voice.wav> <music> [music_start_s]`: voice + music bed (music 0.28, override with `MUSIC_VOL=0.35`), normalised for Instagram.
 - `beats.py <track> [start_s] [length_s]`: librosa beat and onset times of a music track, so hook cuts and the payoff land on the beat (install librosa in the TTS venv). Optional: `--snap` snaps scene cuts to the beat (see `references/reels.md`, "Beat sync").
 - `build-post-this.mjs <batch-dir>`: the posting sheet (Instagram, YouTube Shorts and Pinterest tables), built from `copy/`.
