@@ -4,11 +4,16 @@
 //
 // copy/<slug>.md format (one per post):
 //   ---
-//   slug: r1-monopoly-landlords        kind: reel | carousel
+//   ONE setting per line (two on a line are NOT read):
+//   slug: r1-monopoly-landlords
+//   kind: reel | carousel
 //   slot: trivia | strategy | expansion | interactive | launch
-//   date: 2026-11-30                   link: /guides/catan/   (site path; "/" for the home page)
-//   slides: 9                          (carousels)       music: Track name (mood)
-//   alt_summary: 1-3 sentences          launch_gate: false (true = post only after the product is live)
+//   date: 2026-11-30
+//   link: /guides/catan/   (site path; "/" for the home page)
+//   slides: 9   (carousels)
+//   music: Track name (mood)
+//   alt_summary: 1-3 sentences
+//   launch_gate: false   (true = post only after the product is live)
 //   pin_title: Pinterest title (all posts, <=100 chars)
 //   yt_title: option 1 || option 2 || ... option 5   (reels only; catchy YouTube Shorts titles, <=100 chars each)
 //   ai_label: false
@@ -42,6 +47,8 @@ function parse(file, text) {
   if (!fm) { problems.push(`${file}: no front matter`); return null; }
   const meta = {};
   for (const line of fm[1].split('\n')) { const m = line.match(/^([a-z_]+):\s*(.*)$/); if (m) meta[m[1]] = m[2].trim(); }
+  const missing = ['slug', 'kind', 'date', 'link'].filter(k => !meta[k]);
+  if (missing.length) { problems.push(`${file}: front matter missing ${missing.join(', ')} (one "key: value" per line)`); return null; }
   const body = text.slice(fm[0].length);
   const section = (name, until) => {
     const m = body.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'));

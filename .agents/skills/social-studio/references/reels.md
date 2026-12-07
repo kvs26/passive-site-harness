@@ -137,8 +137,9 @@ The voice comes first because its word timings drive every caption and animation
 
 ## Audio
 
-- Voice at full level. Music from `sites/board-game-expansion-buyers-guide/social/style-kit/audio/<mood>/` (chill, playful, quirky, suspenseful, uplifting) at about 0.14 under the voice.
+- Voice at full level. Music from `sites/board-game-expansion-buyers-guide/social/style-kit/audio/<mood>/` (the YouTube Audio Library moods: angry, bright, chill, dark, dramatic, funky, happy, love, sad, uplifting) at about 0.14 under the voice.
 - **Beat analysis (librosa):** `python .agents/skills/social-studio/beats.py <track> [start_s] [length_s]` prints the tempo, beat times and onset peaks so the hook's hard cuts, punch-ins and the payoff can land on the beat. Install librosa in the TTS venv (`~/.local/share/social-studio-tts/venv/bin/pip install librosa`). Pick a start point where the first beat sits at or just after 0 s.
+- **Beat sync (optional):** `python .agents/skills/social-studio/beats.py <track> <start_s> <length_s> --snap 0,3.1,5.4,8 --end <voice_end_s> [--json beats.json]` prints tempo, beats and the cut times snapped to the nearest beat within ±0.25 s. A cut never moves if that would leave a scene under 1 s (the hold rule) or put it past the voice-over end. Without librosa it falls back to a rougher ffmpeg-only estimate. In a reel's `build.py`, keep the cuts in a list and replace it with the snapped list (`from beats import snap` with `sys.path` set to the skill folder, then `CUTS = snap(CUTS, beats, VOICE)`), or paste the printed values. Only re-time scene starts; keep the words synced to `words.json`.
 - Final mix about −16 to −14 LUFS, true peak at or below −1 dBTP.
 - Log every track in `style-kit/audio/used.md`. No track reused within 3 batches. No seasonal track out of season.
 
