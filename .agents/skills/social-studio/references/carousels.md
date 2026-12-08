@@ -4,7 +4,7 @@ What the slides say, and in what order, for the Expansion and Interactive slots.
 
 ## 1. Lock one idea and one goal
 - One idea, stated in one sentence. Two ideas make two posts.
-- One goal: **saves** (worth keeping), **comments** (a question people want to answer) or **sends** ("this is so you"). It picks the structure and CTA.
+- One goal: **saves** (worth keeping), **comments** (a question people want to answer), **sends** ("this is so you") or **follows** (the carousel is a chapter of something worth following). It picks the structure and CTA.
 - Write the spine first: "cover promises X → one slide per Y → payoff → CTA". No spine, no carousel.
 - One fact on its own is a reel, not a carousel.
 
@@ -29,7 +29,7 @@ What the slides say, and in what order, for the Expansion and Interactive slots.
 | Myth-bust | one myth flipped per slide | Expansion; Interactive (spot the mistake) |
 | Before → after | base game, then what the expansion changes | Expansion |
 | Duel / this or that | A vs B on stated criteria → verdict | Expansion (vs); Interactive |
-| Story | beats with tension → lesson | rarely (trivia is a reel) |
+| Story | beats with tension (claim, stake, turn, payoff per `story-craft.md`) → lesson | trivia and history carousels; Interactive |
 | Framework | name a model, one part per slide | Expansion ("who it's for") |
 | Quiz / guess | clue → clue → reveal | Interactive |
 
@@ -37,12 +37,12 @@ What the slides say, and in what order, for the Expansion and Interactive slots.
 - One idea per slide: headline ≤12 words plus at most one support block. Put the point in the headline.
 - Let a picture carry the information: a diagram, a count, a side-by-side, a mini board. If a slide needs a paragraph, split it into two slides.
 - Same palette and type on every slide, a different composition on each (design-playbook.md). All text is HTML, never in an image.
-- Pull forward before the payoff ("the last one is the one most tables skip →"). Every slide still gives something on its own. No filler slides.
+- Pull forward before the payoff ("the last one is the one most tables skip →"), and plant a pull-forward line on slides 2 and 3 as well. Every slide still gives something on its own. No filler slides.
 - The idea sets the slide count: 8–10 for a deep one, 6–8 for a light one. Never pad to a number.
 
 ## 5. Payoff and CTA
 - Second-to-last slide: the payoff (verdict, summary or answer).
-- Last slide: one save or send line from profile.md, plus the handle. One ask only. The link lives in the bio.
+- Last slide: one ask only, matched to the goal and to this post's content ("Send this to the person who always wins Catan", not a generic line), taken from profile.md where it fits, plus the handle. For a follow goal, give a real reason ("next week: the rule that decides Ticket to Ride"). The link lives in the bio.
 
 ## 6. Lists and rankings
 - The number follows the good entries. A tight 5 beats a padded 10, because the weakest entry sets the quality of the whole list.

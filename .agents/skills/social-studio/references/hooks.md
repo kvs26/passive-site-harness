@@ -40,18 +40,18 @@ Score each 0–2 (0 no, 1 partly, 2 yes). **Truth and Pull are pass/fail: a 0 on
 
 Keep the winner and the runner-up (the alt, for a later re-test). Log the winner's mechanism for `results.md`.
 
-**Hook test for reels (pass/fail before scoring):** (1) a stranger understands it in 2 s; (2) it opens a loop the reel closes; (3) a casual player, not only a hobbyist or an owner of this game, cares. Show the owner only the top 2 at plan approval. Clickbait is fine when the reel delivers what it implies (`design-playbook.md` rule 13).
+**Hook test for reels (pass/fail before scoring):** (1) a stranger understands it in 2 s; (2) it opens a loop the reel closes in its last line; (3) a casual player, not only a hobbyist or an owner of this game, cares. **Cold triage (10 s):** would a stranger need the next beat? If not, kill it before scoring. If a fact set has nothing surprising, specific or high-stakes, drop the idea instead of dressing up a weak hook. Show the owner only the top 2 at plan approval. Clickbait is fine when the reel delivers what it implies (`design-playbook.md` rule 13).
 
 ## 4. Format rules
 - **Carousel cover:** ≤8 words, one idea, legible at grid size, passes the stranger test. It promises the swipe (arrow or "1 of N" cue). Add a small kicker naming the game and its type ("Kingdomino · family board game", ≤5 words) so a stranger knows what it's about.
-- **Reel (owner decision 2026-12-06):** claim first, within 2 s. The first frame (already moving), the on-screen text and the first spoken words fire together. The first spoken words are the claim or the recognisable mistake, never the game's name or an introduction. On-screen text backs up the spoken line without repeating it word for word. Must work muted. Promise within 3-6 s. Prefer: "You've been playing X wrong", "This one mistake loses you X", "Nobody tells you this about X", a number + stake, a challenge.
+- **Reel (owner decision 2026-12-06):** claim first, within 2 s. The first frame (already moving), the on-screen text and the first spoken words fire together. The first spoken words are the claim or the recognisable mistake, never the game's name or an introduction. On-screen text backs up the spoken line without repeating it word for word. Must work muted. Promise or stake within 3-6 s. Prefer: a surprising specific claim, a question the viewer answers wrongly in their head, "You've been playing X wrong" (the exact mistake and its cost follow at once), a number + stake, a challenge, or a payoff-first or problem-first picture whose text names it (a table in chaos, text "one tile ended this game").
 - **Caption first line:** the gap lands inside ~125 characters, before "more". No warm-up words.
 
 ## 5. Confirm the payoff
 Check that the post delivers exactly what the hook promises: same number, same game, same claim. If not, change the hook, never the facts.
 
 ## Kill on sight
-Greetings. "In this post" / "In today's video". Describing the asset. Vague "you won't believe". Labels ("Carcassonne: our pick #1"). Giving away the payoff in the headline. A logo or slow intro on a reel. Fake urgency. A borrowed template in someone else's voice. Game jargon a stranger can't read (piece names, scenario numbers, insider questions) with no picture showing it.
+Greetings. "In this post" / "In today's video". Describing the asset. Vague "you won't believe". Labels ("Carcassonne: our pick #1"). Giving away the payoff in the headline (unless the story is how it happened). A logo or slow intro on a reel. Fake urgency. A borrowed template in someone else's voice. Game jargon a stranger can't read (piece names, scenario numbers, insider questions) with no picture showing it.
 
 ## Hook sheet format
 One table per post in `plan.md`. Bold the winner, mark the runner-up "alt".

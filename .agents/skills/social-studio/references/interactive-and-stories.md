@@ -9,9 +9,10 @@
 
 ## Stories rules
 - Post Stories every day. Text only, no images.
-- One sticker and one goal per day.
+- One sticker and one goal per day. Stories sometimes run as a 3–5 frame mini arc (frame 1 hook, frame 2 reveal, frame 3 sticker, frame 4 "reply with yours") when a post has a story worth teasing.
 - On post days, reshare the post and add one sticker tied to it.
-- The owner adds stickers in the app and answers replies by DM there.
+- The owner adds stickers in the app and answers replies by DM there. The agent drafts reply lines in `copy/stories.md`; replies drive follows, so answer every one and post "You told us X" the next day when the real answers support it.
+- A poll can bridge to a follow: "Result tomorrow in the feed" (only with a real result).
 - Never invent results, votes or counts.
 - Poll results are direction from people who chose to answer, not a study. Say "most of you who voted", never "most players".
 

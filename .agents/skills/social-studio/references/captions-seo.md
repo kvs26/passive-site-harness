@@ -9,10 +9,10 @@ Instagram search runs on keywords. Hashtags are only topic labels. Make every su
 - One or two related phrases may appear later. Never stuff keywords: it reads as spam and ranks worse.
 
 ## Caption shape
-1. Hook line with the keyword.
+1. Hook line with the keyword **and a pull** (a gap or surprise a reader wants closed): "How to win Ticket to Ride: the 15-point route most tables skip."
 2. Value: the fact, verdict or setup in 2–4 short paragraphs, useful without opening the post.
-3. One save or send line from profile.md.
-4. One specific question: "Seafarers or Cities & Knights first?", never "Thoughts?".
+3. One save or send line matched to this post (profile.md has the bank; pick the one that fits).
+4. One specific question or send line: "Seafarers or Cities & Knights first?", "Who at your table does this?", never "Thoughts?". Reels get their comment or share trigger here or in the last frame, not as a mandatory CTA.
 5. Hashtags: ≤5 topic labels from profile.md (2 broad + 2 niche + 1 for the game). Nothing off-topic.
 
 ## Alt text

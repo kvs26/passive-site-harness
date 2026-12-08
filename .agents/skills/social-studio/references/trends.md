@@ -19,7 +19,7 @@ Find what board-game people care about this week and how winning posts present i
 3. **Owner examples (optional).** 3–5 reel links or screenshots the owner pastes.
 
 ## 2a. Hook research (added 2026-12-06)
-A subagent gathers, as text, the top 15 board-game Shorts/reels of the last 30 days by views. **Use `yt-research.py`** (YouTube API; `search "board game" --short --days 30`, `search "how to play <game>" --short --days 180`) for YouTube, and the Instagram tag page for Instagram. For each: first spoken or on-screen line, format (claim, mistake, number, challenge, how-to), length, views, channel size. The main session tags the hook type and adds the proven ones to the swipe file with the source link. No login; never copy a hook word for word.
+A subagent gathers, as text, the top 15 board-game Shorts/reels of the last 30 days by views. **Use `yt-research.py`** (YouTube API; `search "board game" --short --days 30`, `search "how to play <game>" --short --days 180`) for YouTube, and the Instagram tag page for Instagram. For each: first spoken or on-screen line, format (claim, mistake, number, challenge, how-to), length, views, channel size. The main session tags the hook type and adds the proven ones to the swipe file with the source link. Also pull the transcript of the top 3 (`yt-dlp --skip-download --write-auto-subs --sub-langs en`) and break each into the story spine from `story-craft.md` (claim, stake, turn, payoff, ending), with length, word count and words per second. No login; never copy a hook word for word.
 
 ## 2b. Topic demand (added 2026-12-06)
 For each shortlisted reel game, read YouTube search autocomplete and the first results page as text for `how to play <game>`, `<game> setup`, `<game> mistakes`, `<game> rules`. Record the suggestions that appear and the view counts of the top 3 results. How-to and trivia topics are chosen from these, not from taste. Log in `trends.md`.
@@ -27,13 +27,15 @@ For each shortlisted reel game, read YouTube search autocomplete and the first r
 ## 2c. Competitor channels (added 2026-12-06)
 List 5–10 board-game channels with a similar size (under about 50k subscribers) or that grew fast, with their best 3 Shorts/reels by views. Record hook, length and thumbnail style (object, text, colour). The main session writes 3 lines: what they share, what we can use, what we won't copy. Refresh monthly; keep the table in `trends/swipe-file.md` under "Competitors".
 
-## 3. Teardown (5 questions per example)
-Work only from what you can see. Name what you can't (pacing, audio).
-1. **First second:** what does the first frame and line show?
-2. **Load-bearing part:** remove each feature in turn. Does it still pop? The 1–2 parts it can't lose are the drivers; the rest is noise.
-3. **Share trigger:** why did people send it? Identity, high-arousal emotion (awe, anger, laughter), social currency, practical value, relatability, story. No trigger means views, not shares.
-4. **Confounds:** big account, luck, a one-off moment. One example is an anecdote; a mechanism needs 2+ examples or our own result.
-5. **Our version:** same mechanism, our topic and a real sourced fact. If it reads as their post with the names changed, start again.
+## 3. Teardown (transcript-only method for a Short or reel)
+Work only from what you can see and name what you can't (pacing, edit, audio).
+1. **Intake:** the hook line, a timed transcript (`yt-dlp --skip-download --write-auto-subs --sub-langs en`), on-screen text from a few frames, views, likes, comments, channel size, age, length and the top 5 comments. Log the gaps.
+2. **Layer notes, one line each:** hook, story spine (claim, stake, turn, payoff), the re-hook if any, the ending or loop, and the share trigger.
+3. **Cut test:** delete each beat in turn. Does the claim still pull? Tag each layer DRIVER (cannot lose it), SUPPORTING, INCIDENTAL or CONFOUND.
+4. **Comment check:** top comments show the real trigger (arguing, tagging a friend, "I never knew"). With no comments, grade the trigger as unproven.
+5. **Confounds:** views per subscriber, age, a trending moment, a channel that always overperforms. Flag it non-replicable if a big channel or a one-off explains it. One example is an anecdote; a mechanism needs 2+ examples or our own result.
+6. **Narrator voice:** note sentence length, how facts are introduced, where the humour sits and the specific details. This feeds our voice; it is never a copy.
+7. **Mechanism and our version:** one sentence on the lever, then the same lever on our topic with a real sourced fact. If it reads as their post with the names changed, start again.
 
 ## 4. Swipe file
 `sites/board-game-expansion-buyers-guide/social/trends/swipe-file.md` holds one row per proven mechanism. Each week add or update a few rows and retire stale ones (not seen in 8 weeks, or flopped twice for us). Never start over.
