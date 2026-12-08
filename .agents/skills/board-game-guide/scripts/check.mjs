@@ -68,10 +68,11 @@ if (pdf) {
     if (!texts[p - 1].startsWith(`${p} `)) fail(`page ${p} has no page number p${p} in the footer (starts "${texts[p - 1].slice(0, 12)}")`);
   }
   const joined = sq(texts.join(' '));
+  const joinedNoUrl = sq(texts.join(' ').replace(/\s?\(https?:[^)]*\)\s?/g, ' ')); // print links show "(url)" after the link text
   let missing = 0, total = 0;
   for (const s of sections) {
     for (const h of [s.title, ...s.chapters.map(c => c.title), ...s.tactics.map(t => t.title)]) { total++; if (!joined.includes(sq(h.replace(/[*_`]/g, '')))) { missing++; fail(`heading not found in PDF text: "${h}"`); } }
-    for (const l of plainLines(s.md)) { total++; const probe = sq(norm(l).split(' ').slice(0, 7).join(' ')); if (!joined.includes(probe)) { missing++; fail(`text not found in PDF: "${l.slice(0, 60)}..."`); } }
+    for (const l of plainLines(s.md)) { total++; const probe = sq(norm(l).split(' ').slice(0, 7).join(' ')); if (!joined.includes(probe) && !joinedNoUrl.includes(probe)) { missing++; fail(`text not found in PDF: "${l.slice(0, 60)}..."`); } }
   }
   if (!missing) ok(`extracted text contains all ${total} checked headings/paragraph openings`);
 
