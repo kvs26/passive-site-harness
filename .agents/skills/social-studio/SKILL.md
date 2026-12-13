@@ -5,7 +5,7 @@ description: Make a weekly social batch (1 interactive carousel + 3 voiced reels
 
 # Social Studio
 
-One batch a week for one Instagram account. The same content is reused, unchanged, on **YouTube Shorts** (the reels) and **Pinterest** (reels as video pins, carousel slides as image pins). No new content is made for them; the posting sheet only adds a YouTube table (catchy titles) and a Pinterest table (title + link). **Agent researches, writes, designs and renders; the owner approves and posts.** Quality first: every post teaches or delights with real, sourced facts, and every design is made for that one post.
+One batch a week for one Instagram account and one YouTube channel. The strategy reels are reused unchanged on **YouTube Shorts** and **Pinterest** (video pins); the trivia reels stay on Instagram; the weekly long-form video is YouTube only (see the 2026-12-13 decisions). No new content is made for them; the posting sheet only adds a YouTube table (catchy titles) and a Pinterest table (title + link). **Agent researches, writes, designs and renders; the owner approves and posts.** Quality first: every post teaches or delights with real, sourced facts, and every design is made for that one post.
 
 ## Read first, every run
 1. `sites/<slug>/social/profile.md`: goal, audience, voice, weekly content mix, CTA lines, hashtag bank, link targets, reel voice. It overrides anything generic here.
@@ -38,22 +38,32 @@ The first reels lost about 75% of viewers in the opening and had no shares. Chan
 4. **Gemini · Charon default speed is 1.1** (was 1.0). Ming keeps the profile speed 1.05. Don't go above 1.15.
 
 ## Owner decisions, 2026-12-08 (story-first rebuild)
-Views were fine but shares, comments and follows were almost zero, and the scripts read as fact lists. Goal now: grow the YouTube channel with premium storytelling (Kurzgesagt / Thoughty2 feel); Shorts only for now (long-form later gets its own skill). No recurring mascot (tried, dropped). Changes:
+Views were fine but shares, comments and follows were almost zero, and the scripts read as fact lists. Goal now: grow the YouTube channel with premium storytelling (Kurzgesagt / Thoughty2 feel); Shorts only for now (superseded 2026-12-13: a weekly long-form video is now part of this skill, see `references/longform.md`). No recurring mascot (tried, dropped). Changes:
 1. **Reel length 40–75 s, how-to up to 90 s** (`ffprobe`). Never pad. About 2.5 words a second, so 100–185 words (how-to up to 225).
 2. **Story first:** every script follows `references/story-craft.md` (claim, stake, turn, payoff in the last line, loop line), is rewritten at least twice and passes its script checks. The context line is optional and short; no "<Game> is a…" opener; one re-hook only on reels over about 55 s; **no mandatory CTA**.
 3. Our own data outranks the benchmarks: after each batch record a retention-curve reading (`story-craft.md`) per reel in `results.md`.
 4. **YouTube policy safety** (checked 2026-12-08, official YouTube Help): keep each video clearly different in story, angle and facts (the "inauthentic / mass-produced" rule targets interchangeable template videos); add our own commentary and analysis; never read rulebook text aloud as the content; no Instagram watermarks on uploads (render from the HyperFrames mp4); music from the YouTube Audio Library only; synthetic-media disclosure is needed only for realistic fake people, places or events (TTS over motion graphics doesn't clearly trigger it; answer the Studio question honestly); keep the repeated-layout ban; never fake stats or sources. New-creator YPP thresholds from 1 Feb 2027: 1,000 subscribers and 8,000 watch hours (or 20M Shorts views in 90 days); the Shorts revenue pool needs 10M views in 90 days; stay active (5 Shorts or 2 long videos every 90 days).
 
-## The week
-| Slot | Format | Day |
-|---|---|---|
-| Interactive | carousel (6–8 slides): guess, this-or-that, rate, spot the mistake; may use a top-traffic site game and link to its page | Fri |
-| Trivia / history | reel, 40–65 s, famous game | Mon |
-| Strategy / rule fix | reel, 40–75 s, famous game | Wed |
-| How-to | reel, 50–90 s, famous game, complete in itself, search-phrase title | Sun |
-| Launch (guide-launch weeks only) | promo reel, 40–65 s, free sample chapter only | launch day |
+## Owner decisions, 2026-12-13 (from the first batch's numbers)
+Data (3 reels): trivia did well on Instagram only (1,232 views vs 204 on YouTube); strategy/rule-fix worked on both (UNO: 1.6K YouTube, 15 Instagram sends); the how-to worked on YouTube through search (1.3K views, 14% from search) and flopped on Instagram (154). YouTube Shorts get one test wave in the first hours, then stop unless search keeps them alive. Subscribers: 2 from about 3,000 views. Changes:
+1. **No carousel** (it underperformed; dropped).
+2. **Instagram-only trivia reels (2 a week)**: never uploaded to YouTube.
+3. **Strategy reels (2 a week)**: posted on Instagram and YouTube Shorts.
+4. **One long-form YouTube video a week (16:9, under 5 min)**, alternating *how to play* and *expansion explainer*; complex games are split into parts. No how-to reel on Instagram. Read `references/longform.md` for it.
+5. **YouTube metadata safety** (YouTube channel monetization policy: content must not be "mass-produced, generic, repetitive"; reviewers check main theme, most viewed videos and metadata: titles, thumbnails, descriptions): vary thumbnails (main image, colour, words), rotate 2–3 title styles, write a unique description and a different angle for every video. A shared series frame is fine; swapping only the game name is not. **Voice:** a TTS voice is not itself a policy problem (no YouTube rule found that bans it); the risk is the same voice reading near-identical scripts over templated visuals, so vary script angle and pacing, keep our own commentary in every video, and follow the script-variation rules in `references/longform.md`. **Multi-part games** keep one fixed title pattern across parts (`references/longform.md`). The Shorts revenue pool needs 10M Shorts views in 90 days from 1 Feb 2027, so long-form watch hours are the realistic route.
+6. Opening still needs fixing: all reels lost most viewers in the first 5–10 s. Target 60%+ "stayed to watch".
 
-The profile's mix wins if it differs. Four different games, none covered in the last 3 batches (check the ledger). Reel games must be well known (check below); the carousel may use any game. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
+## The week
+| Slot | Format | Platforms | Day |
+|---|---|---|---|
+| Trivia / history 1 | reel, 40–65 s, famous game | Instagram only | Mon |
+| Strategy / rule fix 1 | reel, 40–75 s, famous game | Instagram + YouTube Shorts + Pinterest | Wed |
+| Trivia / history 2 | reel, 40–65 s, famous game | Instagram only | Fri |
+| Strategy / rule fix 2 | reel, 40–75 s, famous game | Instagram + YouTube Shorts + Pinterest | Sat |
+| Long-form | how to play (under 5 min; parts for complex games) or expansion explainer (what it adds, how it differs from the base game, who should buy it) | YouTube only | Sun |
+| Launch (guide-launch weeks only) | promo reel, 40–65 s, free sample chapter only | all | launch day |
+
+The profile's mix wins if it differs. Slugs: `r1-`, `r2-`, `r3-`, `r4-` for reels, `v1-` for the long video. Different games per post, none covered in the last 3 batches (check the ledger); the long video may reuse a reel game only if the angle is different. Reel games must be well known (check below). Skip every carousel/Stories-from-carousel step; Stories stay. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.
 
 ## Hard rules
 - **Owner posts** on Instagram, YouTube and Pinterest. No bots, posting APIs or third-party schedulers. The agent never logs in to any of them; only light, logged-out, text-only reads.
