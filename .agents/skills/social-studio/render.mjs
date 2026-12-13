@@ -216,12 +216,25 @@ async function findReels() {
   }
   return out.sort((x, y) => x.slug.localeCompare(y.slug));
 }
+// long-form 16:9 videos: longform/<slug>/<slug>.mp4 (+ <slug>-thumb.png)
+async function findLongform() {
+  const dir = path.join(BATCH, 'longform'), out = [];
+  if (!(await exists(dir))) return out;
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const mp4 = path.join(dir, e.name, `${e.name}.mp4`), thumb = path.join(dir, e.name, `${e.name}-thumb.png`);
+    if (await exists(mp4)) out.push({ slug: e.name, mp4: `longform/${e.name}/${e.name}.mp4`, thumb: (await exists(thumb)) ? `longform/${e.name}/${e.name}-thumb.png` : null });
+  }
+  return out.sort((x, y) => x.slug.localeCompare(y.slug));
+}
 async function writePreview(results, extraWarns = []) {
   const rel = r => path.relative(BATCH, r.out).split(path.sep).join('/');
   const ok = results.filter(r => r.out);
   const byPost = new Map();
   for (const r of ok) (byPost.get(r.slug) || byPost.set(r.slug, []).get(r.slug)).push(r);
   const reels = await findReels();
+  const longs = await findLongform();
+  const longCards = longs.map(r => `<figure class="long"><video src="${esc(r.mp4)}" ${r.thumb ? `poster="${esc(r.thumb)}"` : ''} controls preload="metadata"></video><figcaption>${esc(r.slug)}</figcaption></figure>`).join('\n');
   // grid order: posts and reels interleaved alphabetically by slug (slugs carry the day prefix, e.g. c1-, r1-)
   const tiles = [...[...byPost.entries()].map(([slug, slides]) => ({ slug, img: rel(slides[0]), n: slides.length })),
                  ...reels.map(r => ({ slug: r.slug, img: r.cover, reel: true }))].sort((x, y) => x.slug.localeCompare(y.slug));
@@ -242,6 +255,7 @@ figcaption{padding:4px 2px;color:#999;font-size:12px}
 .phone .badge{top:3px;right:3px;font-size:9px;padding:1px 5px}
 .strip{display:flex;gap:4px;overflow-x:auto}.strip img{height:240px;width:auto;flex:none}
 .reels{display:flex;gap:16px;flex-wrap:wrap}.reel{margin:0}.reel video{width:270px;aspect-ratio:9/16;background:#000;display:block;border-radius:8px}
+.long{margin:0}.long video{width:640px;max-width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:8px}
 .warn{background:#4a1d1d;border:1px solid #a33;padding:8px 12px;border-radius:8px;margin:8px 0}
 </style>
 <h1>Batch preview</h1><div>${esc(path.basename(BATCH))} &middot; ${byPost.size} carousels &middot; ${reels.length} reels &middot; ${new Date().toISOString().slice(0, 10)}</div>
@@ -251,13 +265,19 @@ ${extraWarns.map(w => `<div class="warn"><b>sameness</b>: ${esc(w)}</div>`).join
 <div class="phone">${tiles.map(tile).join('')}</div>
 <h2>Grid mock (first slide / reel cover)</h2><div class="grid">${tiles.map(tile).join('\n')}</div>
 <h2>Carousels, every slide</h2>${strips}
-<h2>Reels</h2><div class="reels">${reelCards || '<span>No reels rendered yet.</span>'}</div>`;
+<h2>Reels</h2><div class="reels">${reelCards || '<span>No reels rendered yet.</span>'}</div>
+<h2>Long-form (16:9)</h2><div class="reels">${longCards || '<span>No long-form video rendered yet.</span>'}</div>`;
   await writeFile(path.join(BATCH, 'preview.html'), html);
 }
 
 // ---- main -----------------------------------------------------------------
 const jobs = await discover();
-if (!jobs.length) { console.error(`no posts found under ${BATCH}/instagram`); process.exit(2); }
+if (!jobs.length) {
+  // No carousels since 2026-12-13: reels and long-form videos only. Just rebuild the preview.
+  await writePreview([], []);
+  console.log('no carousels (expected) -> preview.html (reels + long-form videos)');
+  process.exit(0);
+}
 
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ deviceScaleFactor: 1 });

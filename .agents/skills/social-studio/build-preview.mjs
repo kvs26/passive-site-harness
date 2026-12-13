@@ -28,8 +28,11 @@ function parse(text) {
   };
   return {
     ...meta,
-    caption: section('Caption', ['Hashtags', 'Alt text', 'Facts used']),
+    caption: section('Caption', ['Hashtags', 'Alt text', 'Facts used', 'Description', 'Chapters', 'Pinned comment', 'End screen']),
     hashtags: (body.match(/^Hashtags:\s*(.*)$/m) || [])[1]?.trim() || '',
+    description: section('Description', ['Chapters', 'Pinned comment', 'End screen', 'Hashtags', 'Alt text', 'Facts used']),
+    chapters: section('Chapters', ['Pinned comment', 'End screen', 'Hashtags', 'Alt text', 'Facts used']),
+    pinned: section('Pinned comment', ['End screen', 'Hashtags', 'Alt text', 'Facts used']),
     alt: section('Alt text', ['Facts used']),
   };
 }
@@ -43,23 +46,25 @@ posts.sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.slug.locale
 const cards = [];
 for (const p of posts) {
   let media = '<p class="miss">No rendered files found.</p>';
-  if (p.kind === 'reel') {
+  if (p.kind === 'longform') {
+    const dir = path.join(BATCH, 'longform', p.slug), mp4 = path.join(dir, `${p.slug}.mp4`), thumb = path.join(dir, p.thumb || `${p.slug}-thumb.png`);
+    if (await exists(mp4)) media = `<video controls preload="metadata" ${await exists(thumb) ? `poster="${rel(thumb)}"` : ''} src="${rel(mp4)}" style="aspect-ratio:16/9;width:720px"></video>`;
+  } else if (p.kind === 'reel') {
     const dir = path.join(BATCH, 'reels', p.slug), mp4 = path.join(dir, `${p.slug}.mp4`), cover = path.join(dir, `${p.slug}-cover.png`);
     if (await exists(mp4)) media = `<video controls preload="metadata" ${await exists(cover) ? `poster="${rel(cover)}"` : ''} src="${rel(mp4)}"></video>`;
   } else {
-    const dir = path.join(BATCH, 'instagram', p.slug);
-    const slides = (await exists(dir)) ? (await readdir(dir)).filter(x => /^slide-\d+\.(png|jpe?g)$/i.test(x)).sort() : [];
-    if (slides.length) media = `<div class="strip">${slides.map((s, i) => `<img loading="lazy" alt="Slide ${i + 1}" src="${rel(path.join(dir, s))}">`).join('')}</div>`;
+    media = '<p class="miss">Unsupported kind (carousels were dropped 2026-12-13).</p>';
   }
   const yt = (p.yt_title || '').split('||').map(t => t.trim()).filter(Boolean);
+  const isLong = p.kind === 'longform';
+  const platforms = isLong ? 'YouTube only' : p.slot === 'trivia' ? 'Instagram only' : 'Instagram + YouTube Shorts + Pinterest';
   cards.push(`<article>
 <h2>${esc(p.slug)}</h2>
-<p class="meta"><b>kind</b> ${esc(p.kind)} · <b>slot</b> ${esc(p.slot)} · <b>date</b> ${esc(p.date)}${p.launch_gate === 'true' ? ' · <b>launch gate</b>' : ''}</p>
+<p class="meta"><b>kind</b> ${esc(p.kind)} · <b>slot</b> ${esc(p.slot)} · <b>date</b> ${esc(p.date)} · <b>platforms</b> ${platforms}${p.launch_gate === 'true' ? ' · <b>launch gate</b>' : ''}</p>
 ${media}
 <h3>Caption</h3><p>${nl(p.caption)}</p>
-<h3>Hashtags</h3><p>${esc(p.hashtags)}</p>
-<h3>Alt text</h3><p>${nl(p.alt || p.alt_summary)}</p>
-<h3>Pin title</h3><p>${esc(p.pin_title)}</p>
+${isLong ? `<h3>Description</h3><p>${nl(p.description)}</p><h3>Chapters</h3><p>${nl(p.chapters)}</p><h3>Pinned comment</h3><p>${nl(p.pinned)}</p><h3>Playlist</h3><p>${esc(p.playlist)}</p>` : `<h3>Hashtags</h3><p>${esc(p.hashtags)}</p><h3>Alt text</h3><p>${nl(p.alt || p.alt_summary)}</p>`}
+${!isLong && p.slot !== 'trivia' ? `<h3>Pin title</h3><p>${esc(p.pin_title)}</p>` : ''}
 ${yt.length ? `<h3>YouTube titles</h3><ol>${yt.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
 </article>`);
 }

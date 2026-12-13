@@ -1,6 +1,6 @@
 ---
 name: social-studio
-description: Make a weekly social batch (1 interactive carousel + 3 voiced reels: trivia, strategy, how-to; plus a launch reel in guide-launch weeks, plus daily Story stickers) for a live site's board-game account: trend and hook research, sourced facts, scored claim-first hooks, HTML-rendered carousels and HyperFrames reels with a local voice-over, clickbait-but-true thumbnails and YouTube titles, ending in a ready-to-post sheet with Instagram, YouTube Shorts (5 title options) and Pinterest (title + link) tables. Use when asked to "run social-studio", make Instagram/YouTube Shorts/Pinterest posts or reels, or a "social batch".
+description: Make a weekly social batch (2 Instagram-only trivia reels, 2 strategy reels for Instagram + YouTube Shorts + Pinterest, 1 long-form 16:9 YouTube video, plus a launch reel in guide-launch weeks and daily Story stickers) for a live site's board-game account: trend and hook research, sourced facts, scored claim-first hooks, HyperFrames reels and long-form video with a TTS voice-over, clickbait-but-true thumbnails and YouTube titles, ending in a ready-to-post sheet. Use when asked to "run social-studio", make Instagram/YouTube Shorts/Pinterest posts or reels, or a "social batch".
 ---
 
 # Social Studio

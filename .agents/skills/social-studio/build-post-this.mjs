@@ -6,8 +6,9 @@
 //   ---
 //   ONE setting per line (two on a line are NOT read):
 //   slug: r1-monopoly-landlords
-//   kind: reel | carousel
-//   slot: trivia | strategy | expansion | interactive | launch
+//   kind: reel | longform   (carousels dropped 2026-12-13)
+//   slot: trivia | strategy | howto | expansion | launch
+//     trivia = Instagram only; strategy/launch = Instagram + YouTube Shorts + Pinterest; howto/expansion (kind longform) = YouTube only
 //   date: 2026-11-30
 //   link: /guides/catan/   (site path; "/" for the home page)
 //   slides: 9   (carousels)
@@ -15,7 +16,10 @@
 //   alt_summary: 1-3 sentences
 //   launch_gate: false   (true = post only after the product is live)
 //   pin_title: Pinterest title (all posts, <=100 chars)
-//   yt_title: option 1 || option 2 || ... option 5   (reels only; catchy YouTube Shorts titles, <=100 chars each)
+//   yt_title: option 1 || option 2 || ... option 5   (strategy/launch reels and longform; <=100 chars each; exactly 5)
+//   longform only: playlist: name   thumb: <slug>-thumb.png   (pin_title, alt_summary, music still required; hashtags optional)
+//     Sections after Caption (Caption = the 1-2 line video summary): "Description:" (first line = site link text, then body),
+//     "Chapters:" (one "0:00 Title" per line, first is 0:00, at least 3), "Pinned comment:", "End screen:"
 //   ai_label: false
 //   ---
 //   Caption:
@@ -59,20 +63,39 @@ function parse(file, text) {
   };
   const post = {
     ...meta, file,
-    caption: section('Caption', ['Hashtags', 'Alt text', 'Facts used']),
+    caption: section('Caption', ['Hashtags', 'Alt text', 'Facts used', 'Description', 'Chapters', 'Pinned comment', 'End screen']),
+    description: section('Description', ['Chapters', 'Pinned comment', 'End screen', 'Hashtags', 'Alt text', 'Facts used']),
+    chapters: section('Chapters', ['Pinned comment', 'End screen', 'Hashtags', 'Alt text', 'Facts used']),
+    pinned: section('Pinned comment', ['End screen', 'Hashtags', 'Alt text', 'Facts used']),
+    endScreen: section('End screen', ['Hashtags', 'Alt text', 'Facts used']),
     hashtags: (body.match(/^Hashtags:\s*(.*)$/m) || [])[1]?.trim() || '',
   };
   for (const k of ['slug', 'kind', 'slot', 'date', 'link', 'alt_summary', 'music']) if (!post[k]) problems.push(`${file}: missing ${k}`);
   if (!post.caption) problems.push(`${file}: missing Caption`);
-  if (!post.pin_title) problems.push(`${file}: missing pin_title`);
-  else if (post.pin_title.length > 100) problems.push(`${file}: pin_title over 100 chars`);
-  if (post.kind === 'reel') {
-    if (!post.yt_title) problems.push(`${file}: missing yt_title`);
-    else for (const t of post.yt_title.split('||')) if (t.trim().length > 100) problems.push(`${file}: a yt_title option is over 100 chars`);
+  if (post.kind !== 'longform' && post.slot !== 'trivia') {
+    if (!post.pin_title) problems.push(`${file}: missing pin_title`);
+    else if (post.pin_title.length > 100) problems.push(`${file}: pin_title over 100 chars`);
   }
-  if (!post.hashtags) problems.push(`${file}: missing Hashtags`);
+  if (post.kind === 'carousel') problems.push(`${file}: carousels were dropped on 2026-12-13`);
+  else if (!['reel', 'longform'].includes(post.kind)) problems.push(`${file}: kind must be reel or longform`);
+  if (post.slot === 'trivia' && post.kind === 'reel') {
+    // Instagram only: no YouTube or Pinterest rows are built for it
+  } else if (post.kind === 'reel' || post.kind === 'longform') {
+    const opts = (post.yt_title || '').split('||').map(t => t.trim()).filter(Boolean);
+    if (opts.length !== 5) problems.push(`${file}: yt_title needs exactly 5 options (found ${opts.length})`);
+    for (const t of opts) if (t.length > 100) problems.push(`${file}: a yt_title option is over 100 chars`);
+  }
+  if (post.kind === 'longform') {
+    if (!post.description) problems.push(`${file}: missing Description:`);
+    else if (!/https?:\/\//.test(post.description.split('\n')[0])) problems.push(`${file}: Description first line must hold the site link`);
+    const ch = post.chapters.split('\n').map(l => l.trim()).filter(Boolean);
+    if (ch.length < 3) problems.push(`${file}: Chapters needs at least 3 lines`);
+    else if (!/^0:00\s/.test(ch[0])) problems.push(`${file}: first chapter must start at 0:00`);
+    if (!post.pinned) problems.push(`${file}: missing Pinned comment:`);
+    if (!post.playlist) problems.push(`${file}: missing playlist:`);
+    if (!post.thumb) problems.push(`${file}: missing thumb:`);
+  } else if (!post.hashtags) problems.push(`${file}: missing Hashtags`);
   else if (post.hashtags.split(/\s+/).length > 5) problems.push(`${file}: more than 5 hashtags`);
-  if (!/^Alt text:/m.test(body) && post.kind === 'carousel') problems.push(`${file}: missing per-slide Alt text`);
   if (!/^Facts used:/m.test(body)) problems.push(`${file}: missing Facts used`);
   return post;
 }
@@ -94,13 +117,14 @@ for (const p of posts) {
     p.len = (await exists(mp4)) ? duration(mp4) : null;
     p.files = `reels/${p.slug}/${p.slug}.mp4 (cover: ${p.slug}-cover.png)`;
     p.label = `${p.slug} (reel${p.len ? `, ${p.len} s` : ''})`;
-  } else {
-    const dir = path.join(BATCH, 'instagram', p.slug);
-    const n = (await exists(dir)) ? (await readdir(dir)).filter(x => /^slide-\d+\.png$/.test(x)).length : 0;
-    if (!n) problems.push(`${p.slug}: no rendered slides in instagram/${p.slug}/`);
-    if (p.slides && n && +p.slides !== n) problems.push(`${p.slug}: front matter says ${p.slides} slides, found ${n} PNGs`);
-    p.files = `instagram/${p.slug}/slide-01..${String(n).padStart(2, '0')}.png`;
-    p.label = `${p.slug} (carousel, ${n} slides)`;
+  } else if (p.kind === 'longform') {
+    const mp4 = path.join(BATCH, 'longform', p.slug, `${p.slug}.mp4`);
+    if (!(await exists(mp4))) problems.push(`${p.slug}: ${path.relative(BATCH, mp4)} not rendered`);
+    if (p.thumb && !(await exists(path.join(BATCH, 'longform', p.slug, p.thumb)))) problems.push(`${p.slug}: thumbnail longform/${p.slug}/${p.thumb} missing`);
+    p.len = (await exists(mp4)) ? duration(mp4) : null;
+    if (p.len && +p.len >= 300) problems.push(`${p.slug}: ${p.len} s is not under 300 s`);
+    p.files = `longform/${p.slug}/${p.slug}.mp4`;
+    p.label = `${p.slug} (long-form${p.len ? `, ${p.len} s` : ''})`;
   }
   p.url = `${SITE}${p.link.startsWith('/') ? p.link : '/' + p.link}?${UTM(p.slug)}`;
   p.urlYt = `${SITE}${p.link.startsWith('/') ? p.link : '/' + p.link}?${UTM(p.slug, 'youtube')}`;
@@ -122,44 +146,58 @@ for (const s of stories) if (!days.some(d => DAY(d) === s.date)) problems.push(`
 for (const d of days) if (!stories.some(s => s.date === DAY(d))) problems.push(`stories.md: no Story for ${DAY(d)}`);
 
 const id = path.basename(BATCH);
-const reels = posts.filter(p => p.kind === 'reel'), carousels = posts.filter(p => p.kind === 'carousel');
+const reels = posts.filter(p => p.kind === 'reel'), longs = posts.filter(p => p.kind === 'longform');
+const ytReels = reels.filter(p => p.slot !== 'trivia'), pinPosts = ytReels;
 const gated = posts.filter(p => p.launch_gate === 'true');
 const ai = posts.filter(p => p.ai_label === 'true');
 const out = [];
 out.push(`# Post this — batch ${id} (${DAY(days[0])} – ${DAY(days.at(-1))})`, '',
-  'Open `preview.html` to see every carousel and reel. Nothing is posted or scheduled yet.', '',
+  'Open `preview.html` to see every reel and the long-form video. Nothing is posted or scheduled yet.', '',
   '- **Dates only.** No posting times are set; you pick and test times.',
   `- **AI-label:** ${ai.length ? `add Meta's AI label to ${ai.map(p => p.slug).join(', ')} (marked ai_label: true).` : 'none (owner decision: graphics are HTML/CSS/SVG and reels are animated, not AI video).'}`,
   `- **Reels have voice and music built in.** Post the MP4 as is; don't add music in the app. ${reels.map(p => `${p.slug.split('-')[0]} ${p.music}`).join(' · ')}`,
-  `- **Carousels: add music in the app.** Tap Add music, search the track, keep the volume low; fallback "any calm instrumental". ${carousels.map(p => `${p.slug.split('-')[0]} (${DAY(p.date)}) ${p.music}`).join(' · ')}`);
+  '- **Platforms:** trivia reels = Instagram only. Strategy and launch reels = Instagram + YouTube Shorts + Pinterest. Long-form = YouTube only.',
+  `- **Long-form music** (YouTube Audio Library): ${longs.map(p => `${p.slug.split('-')[0]} ${p.music}`).join(' · ') || 'none this batch'}`);
 if (gated.length) out.push(`- **Launch gate:** ${gated.map(p => p.slug).join(', ')} say the guide is out. Post them only after the product is live and the guide page shows the buy button. If launch slips, hold them and post a countdown Story instead.`);
 out.push('- Prices are list/MSRP as written in each caption. Picks are our picks, labelled as such.',
   '- **Bio link:** set it on each post day from the "Bio link" column (captions say "link in bio").', '');
 
-out.push('## Schedule', '', '| Date | Instagram | Stories |', '|---|---|---|');
+out.push('## Schedule', '', '| Date | Posts | Stories |', '|---|---|---|');
 for (const d of days) {
-  const todays = posts.filter(p => p.date === d).map(p => `${p.slug} (${p.kind})${p.launch_gate === 'true' ? ' — launch gate' : ''}`).join(' + ') || '—';
+  const todays = posts.filter(p => p.date === d).map(p => `${p.slug} (${p.kind === 'longform' ? 'YouTube long-form' : p.slot === 'trivia' ? 'reel, IG only' : 'reel, IG + Shorts + Pinterest'})${p.launch_gate === 'true' ? ' — launch gate' : ''}`).join(' + ') || '—';
   const st = stories.filter(s => s.date === DAY(d)).map(s => `${s.sticker}: ${s.text}`).join('; ') || '—';
   out.push(`| ${DAY(d)} | ${cell(todays)} | ${cell(st)} |`);
 }
-out.push('', `## Instagram (${reels.length} reels, ${carousels.length} carousels)`, '',
+out.push('', `## Instagram (${reels.length} reels)`, '',
   '| Date | Post | File(s) | Caption | Hashtags | Bio link | Alt text |', '|---|---|---|---|---|---|---|');
-for (const p of posts) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_gate === 'true' ? ' — launch gate' : ''} | ${cell(p.files)} | ${cell(p.caption)} | ${cell(p.hashtags)} | ${p.url} | ${cell(p.alt_summary)} |`);
-out.push('', 'Per-slide alt text for each carousel is in `copy/<slug>.md`.', '',
-  '**How to post a reel (Meta Business Suite):** Create reel (not Create post, which rejects 9:16) → upload the MP4 → paste caption + hashtags → Thumbnail → Upload image (the `-cover.png`) → leave "Search for audio" empty → Schedule. Phone app: More options → Schedule this reel. Reels have no alt-text field.',
-  '', '**How to post a carousel:** upload the slide PNGs in order → paste caption + hashtags → Advanced settings → Alt text per slide from `copy/<slug>.md` → add the named music in the app → Schedule.', '');
-out.push('## YouTube Shorts (same reels, no new content)', '',
+for (const p of reels) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_gate === 'true' ? ' — launch gate' : ''} | ${cell(p.files)} | ${cell(p.caption)} | ${cell(p.hashtags)} | ${p.url} | ${cell(p.alt_summary)} |`);
+out.push('', '**How to post a reel (Meta Business Suite):** Create reel (not Create post, which rejects 9:16) → upload the MP4 → paste caption + hashtags → Thumbnail → Upload image (the `-cover.png`) → leave "Search for audio" empty → Schedule. Phone app: More options → Schedule this reel. Reels have no alt-text field.', '');
+out.push('## YouTube Shorts (strategy and launch reels only; trivia stays on Instagram)', '',
   'Upload the same MP4 as a Short. Pick the first title (the others are backups to test). Description = caption + link + #Shorts. Cover: upload the `-cover.png` as the custom thumbnail in YouTube Studio.', '',
   '| Date | Reel | File | Title options (first = pick) | Description | Link in description | Cover |', '|---|---|---|---|---|---|---|');
-for (const p of reels) {
+for (const p of ytReels) {
   const titles = (p.yt_title || '').split('||').map(t => t.trim()).filter(Boolean).map((t, i) => `${i + 1}. ${t}`).join('<br>');
   const desc = `${p.caption.replace(/\blink in bio\b\.?/gi, '').trim()}\n\n${p.urlYt}\n\n${p.hashtags} #Shorts`;
   out.push(`| ${DAY(p.date)} | ${cell(p.label)} | reels/${p.slug}/${p.slug}.mp4 | ${titles.replace(/\|/g, '\\|')} | ${cell(desc)} | ${p.urlYt} | ${p.slug}-cover.png |`);
 }
-out.push('', '## Pinterest (same content, title + link only)', '',
-  'Reels: video pin with the reel cover. Carousels: image pins from the slides (cover first). Description = the Instagram caption. Pick a board that matches the game or topic.', '',
+out.push('', '## YouTube long-form (16:9, YouTube only)', '');
+if (!longs.length) out.push('No long-form video this batch.', '');
+for (const p of longs) {
+  const titles = p.yt_title.split('||').map(t => t.trim()).filter(Boolean).map((t, i) => `${i + 1}. ${t}`);
+  out.push(`### ${DAY(p.date)} — ${p.label}`, '',
+    `- **File:** \`${p.files}\``, `- **Thumbnail:** \`longform/${p.slug}/${p.thumb}\` (upload in Studio as the custom thumbnail)`,
+    '- **Title options (first = pick; test the others if it stalls):**', ...titles.map(t => `  ${t}`),
+    `- **Playlist:** ${p.playlist}`, `- **Link in first line:** ${p.urlYt}`, '',
+    '**Description (paste as is; the first line carries the link):**', '', '```',
+    p.description.replace(/https?:\/\/\S+/, m => m.startsWith(SITE) ? p.urlYt : m), '', p.chapters, '```', '',
+    '**Pinned comment (post it as the channel, then pin):**', '', '```', p.pinned, '```', '');
+  if (p.endScreen) out.push(`**End screen:** ${p.endScreen.replace(/\n/g, ' ')}`, '');
+  out.push('**Studio checks:** answer the synthetic-media question honestly; add the affiliate disclosure if the description has affiliate links; use YouTube Audio Library music only.', '');
+}
+out.push('## Pinterest (strategy and launch reels only; title + link)', '',
+  'Video pin with the reel cover. Description = the Instagram caption. Pick a board that matches the game or topic.', '',
   '| Date | Post | File(s) | Pin title | Description | Destination link |', '|---|---|---|---|---|---|');
-for (const p of posts) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_gate === 'true' ? ' — launch gate' : ''} | ${cell(p.files)} | ${cell(p.pin_title || '')} | ${cell(p.caption.replace(/\blink in bio\b\.?/gi, '').trim())} | ${p.urlPin} |`);
+for (const p of pinPosts) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_gate === 'true' ? ' — launch gate' : ''} | ${cell(p.files)} | ${cell(p.pin_title || '')} | ${cell(p.caption.replace(/\blink in bio\b\.?/gi, '').trim())} | ${p.urlPin} |`);
 out.push('');
 out.push('## Stories', '', 'Text only. Add the sticker natively in the Instagram app; reply to answers by DM the same day.', '');
 for (const s of stories) out.push(`- **${s.date}** — ${s.sticker}: ${s.text}`);
@@ -167,7 +205,8 @@ out.push('', '## Engagement habit', '', '- Reply to every comment the same day.'
   '## Grab these numbers before the next batch', '',
   '- Instagram Content insights screenshots, sorted by Views, Viewers, Interactions, Saves, Shares, Profile visits, External link taps.',
   '- For each reel: 3-second hold rate, average watch time and % watched (open the reel → View insights).',
-  '- Account insights overview (followers gained, reach, non-follower share).', '',
+  '- Account insights overview (followers gained, reach, non-follower share).',
+  '- YouTube Studio, per Short and per long-form video: views, impressions, CTR, average view duration and %, "stayed to watch", returning viewers, subscribers gained, search-term share, retention curve.', '',
   '## Checks done', '',
   '- [ ] Facts checked against the sources in `copy/<slug>.md` and `plan.md`',
   '- [ ] Every reel: voice matches captions, audio present, duration as planned',
