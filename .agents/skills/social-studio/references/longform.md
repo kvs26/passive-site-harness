@@ -3,7 +3,7 @@
 Owner decision 2026-12-13. One 16:9 video a week, YouTube only. It alternates between two types. Goal: search traffic that keeps earning after day one, subscribers, and watch hours.
 
 ## Types
-1. **How to play** — teaches one famous game. Under 5 minutes. Complex game: split into parts, each part complete in itself with its own search title ("How to Play CATAN: Setup"). Suggested split: Part 1 goal + setup, Part 2 a turn, Part 3 strategy + common mistakes.
+1. **How to play** — teaches one famous game so a total newcomer can play after watching (owner decision 2026-12-14). **5 to 10 minutes per video, hard ceiling 10; under 5 is not allowed.** A game too big for 10 minutes is split into parts. Every part is 5-10 minutes and gives value on its own: its own hook, its own payoff, its own search title ("How to Play CATAN (Part 1: Setup)"). Suggested split: Part 1 goal + setup, Part 2 a turn, Part 3 strategy + common mistakes. Every how-to includes at least one on-screen worked example (a sample turn or a scoring round) with real numbers.
 2. **Expansion explainer** — what the expansion adds, how it changes the base game, who should buy it (and who should skip). Every verdict must match the site's `catalog.json` entry for that expansion; link its site page in the first description line; disclose affiliate links. Never withhold the answer to sell.
 
 ## Before writing
@@ -11,7 +11,7 @@ Owner decision 2026-12-13. One 16:9 video a week, YouTube only. It alternates be
 - Reel/trivia rules still apply: famous game for how-to (tag page check), facts linked to sources in `copy/v1-<slug>.md`, no publisher art or box/card images (draw our own parts), no reading the rulebook aloud as the content.
 - Rules facts come from the publisher's official rulebook PDF (see step 4 of SKILL.md).
 
-## Structure (about 450-750 words at ~2.5 words per second; never pad)
+## Structure (about 750-1500 words at ~2.5 words per second for 5-10 min; never pad, deepen: worked examples, the why behind each rule, newcomer questions)
 1. 0-10 s: claim-first hook + what the viewer will be able to do by the end.
 2. Goal in one sentence, then the 3-5 steps in teaching order, each with a diagram we draw.
 3. One "most common mistake" beat with our own explanation (this is the original commentary).
@@ -20,8 +20,17 @@ Re-hook at about the 1/3 and 2/3 marks (a question or a surprising rule). Chapte
 
 ## Build
 - HyperFrames project at 1920×1080, 16:9; voice with the engine the owner picks (ask every time); music from `style-kit/audio/<mood>/` (YouTube Audio Library only, logged in `used.md`), quieter than for reels; same mix rules.
+- **Pace:** target about 170 wpm (words / voice seconds, pauses included); 203 wpm sounded rushed. If the TTS comes out faster, slow it with `atempo=170/measured` into `assets/voice.wav` (keep the raw file as `voice-raw.wav`), multiply every `start`/`end` in `transcript.json` by measured/170 (keep `transcript-raw.json`), then rebuild, lint, check and render. Check the music bed is longer than the new video (chain 3 tracks with `acrossfade=d=4` if needed). Plan scripts around 900-1000 words for a 6-minute video.
+- **Voice glitches:** Gemini TTS can leave clicks, spikes or pops, often after the last word (once +1.4 dBFS true peak) but possibly anywhere. Check every voice file before building: run `ebur128=peak=true` and `astats=metadata=1:reset=1` (per-second peak/RMS) on `voice.wav`, flag spikes and sudden peak jumps, and listen around them (spectrogram or the word timings from `transcript.json`). Find the cause, then fix it at that spot: re-voice the block, trim or de-click only the bad samples, or limit; mute only if it sits in dead air after the last word. Keep the music running, keep the raw voice as the transcript source, and re-verify the final mix (true peak ≤ -1 dBFS, no spikes in `astats` over the fixed seconds).
 - Safe margins 5%; text at least 48 px on a 1080p frame; one idea on screen at a time.
-- Render check: ffprobe length under 300 s per video (a part may be shorter, never longer); a full render is heavy, so render once after the snapshot sheet is approved.
+- Render check: ffprobe length between 300 and 600 s per video, every part included; a full render is heavy, so render once after the snapshot sheet is approved.
+
+## Scene backgrounds (owner decision 2026-12-14)
+No single background for the whole video. Split the script into chapters (setup, turn, scoring, mistakes, verdict...) and give each chapter its own **animated looping background** made new for that game and that chapter, with the same approach as the shorts: our own art drawn from the game's theme (a portrait of the game plus the chapter's idea; e.g. CATAN setup = shimmering hex board and resource cards, scoring = glowing victory-point track).
+- Make typically 5-9 short seamless loops (4-8 s, first frame = last frame; recipe in `hyperframes-recipe.md`), one per chapter; a loop repeats only inside its chapter.
+- **No library, no reuse across videos or parts.** Loops are built fresh per video and live in that video's project; nothing is stored in the style kit (reused visuals risk the YouTube "repetitive / mass-produced" rule). Parts of one game get different loop sets.
+- No loop on screen for more than about 60 s straight; never the same loop in two consecutive chapters; change palette or mood at each chapter change with a short transition.
+- Diagrams, text and worked examples sit on top of the loop and change every beat; the loop stays calm enough not to hurt legibility (dim or blur if needed).
 - Layout QA, design critique and facts review follow the same one-time loops as for reels (SKILL.md steps 11-13).
 
 ## Script variation (mass-produced check)

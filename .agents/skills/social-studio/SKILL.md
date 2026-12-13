@@ -49,9 +49,15 @@ Data (3 reels): trivia did well on Instagram only (1,232 views vs 204 on YouTube
 1. **No carousel** (it underperformed; dropped).
 2. **Instagram-only trivia reels (2 a week)**: never uploaded to YouTube.
 3. **Strategy reels (2 a week)**: posted on Instagram and YouTube Shorts.
-4. **One long-form YouTube video a week (16:9, under 5 min)**, alternating *how to play* and *expansion explainer*; complex games are split into parts. No how-to reel on Instagram. Read `references/longform.md` for it.
+4. **One long-form YouTube video a week (16:9; length replaced by the 2026-12-14 note below)**, alternating *how to play* and *expansion explainer*; complex games are split into parts. No how-to reel on Instagram. Read `references/longform.md` for it.
 5. **YouTube metadata safety** (YouTube channel monetization policy: content must not be "mass-produced, generic, repetitive"; reviewers check main theme, most viewed videos and metadata: titles, thumbnails, descriptions): vary thumbnails (main image, colour, words), rotate 2–3 title styles, write a unique description and a different angle for every video. A shared series frame is fine; swapping only the game name is not. **Voice:** a TTS voice is not itself a policy problem (no YouTube rule found that bans it); the risk is the same voice reading near-identical scripts over templated visuals, so vary script angle and pacing, keep our own commentary in every video, and follow the script-variation rules in `references/longform.md`. **Multi-part games** keep one fixed title pattern across parts (`references/longform.md`). The Shorts revenue pool needs 10M Shorts views in 90 days from 1 Feb 2027, so long-form watch hours are the realistic route.
 6. Opening still needs fixing: all reels lost most viewers in the first 5–10 s. Target 60%+ "stayed to watch".
+
+## Owner decisions, 2026-12-14 (long-form rework)
+The first long video was too short and thin. Details in `references/longform.md`:
+1. **Long-form is 5-10 minutes, hard ceiling 10; under 5 is not allowed.** Big games split into parts; every part is 5-10 minutes and gives value alone.
+2. **Deeper teaching:** a total newcomer can play after watching; every how-to has an on-screen worked example.
+3. **Several animated looping backgrounds**, one per chapter, themed to the game and chapter, made fresh per video (no stored library, no reuse across videos or parts, to stay safe under YouTube's repetitive-content rule). Recipe in `references/hyperframes-recipe.md`.
 
 ## The week
 | Slot | Format | Platforms | Day |
@@ -60,7 +66,7 @@ Data (3 reels): trivia did well on Instagram only (1,232 views vs 204 on YouTube
 | Strategy / rule fix 1 | reel, 40–75 s, famous game | Instagram + YouTube Shorts + Pinterest | Wed |
 | Trivia / history 2 | reel, 40–65 s, famous game | Instagram only | Fri |
 | Strategy / rule fix 2 | reel, 40–75 s, famous game | Instagram + YouTube Shorts + Pinterest | Sat |
-| Long-form | how to play (under 5 min; parts for complex games) or expansion explainer (what it adds, how it differs from the base game, who should buy it) | YouTube only | Sun |
+| Long-form | how to play (5-10 min; parts for complex games, each 5-10 min) or expansion explainer (what it adds, how it differs from the base game, who should buy it) | YouTube only | Sun |
 | Launch (guide-launch weeks only) | promo reel, 40–65 s, free sample chapter only | all | launch day |
 
 The profile's mix wins if it differs. Slugs: `r1-`, `r2-`, `r3-`, `r4-` for reels, `v1-` for the long video. Different games per post, none covered in the last 3 batches (check the ledger); the long video may reuse a reel game only if the angle is different. Reel games must be well known (check below). Skip every carousel/Stories-from-carousel step; Stories stay. Stories every day: one text-only interactive sticker; on post days, reshare the post plus a sticker.

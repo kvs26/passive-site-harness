@@ -126,6 +126,7 @@ The voice comes first because its word timings drive every caption and animation
 4. **Check** (below).
 5. **Render** `<slug>.mp4`.
 6. **Mix:** `sh .agents/skills/social-studio/add-audio.sh <slug>.mp4 assets/voice.wav <music> [music_start_s]`. It replaces the render's audio with voice (from t = 0, so start the voice at 0 in the composition) plus music at 0.28 (louder than before, for TV and speaker listening; `MUSIC_VOL=` overrides), normalised. Measure the track's loudness per second first (`ffmpeg … astats`) to skip a quiet intro or land a drop on the payoff.
+   **Voice glitch check (before building and again after the mix):** Gemini TTS can leave clicks, spikes or pops, often after the last word but possibly anywhere. Run `ebur128=peak=true` and `astats=metadata=1:reset=1` (per-second peak/RMS) on `voice.wav`, flag spikes and sudden peak jumps, and check around them with the word timings. Find the cause and fix it at that spot (re-voice the block, de-click or trim the bad samples, or limit); mute only dead air after the last word. Keep the music running, keep the raw voice as the transcript source, and re-verify the final mix (true peak at or below -1 dBFS, no spikes over the fixed seconds). Same rule as long-form.
 7. **Cover:** `<slug>-cover.png`.
 8. **Add to `preview.html`** with the cover.
 

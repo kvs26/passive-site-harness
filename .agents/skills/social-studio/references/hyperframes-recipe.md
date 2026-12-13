@@ -34,6 +34,14 @@ ffmpeg -ss <hook_s> -i <slug>.mp4 -frames:v 1 <slug>-cover.png
 
 Fallback if HyperFrames fails: the same HTML with a paused GSAP timeline, seeked per frame by Playwright and piped to ffmpeg.
 
+## Seamless looping backgrounds (long-form, 16:9)
+For `references/longform.md` "Scene backgrounds". One loop per chapter, made new for that video.
+- Draw it in HTML/SVG from the game's theme (our own parts, no publisher art). Animate with a GSAP timeline whose end state equals its start state (`repeat: -1`, `yoyo` or a full cycle), 4-8 s long. Every animated property must have the same value at t=0 and at the loop end.
+- Prefer slow, calm motion (drifting pieces, shimmer, blinking lights, parallax layers) so text on top stays readable; dim or blur the layer behind text.
+- Within a chapter, repeat the loop by repeating the timeline (`repeat`) or by tiling a pre-rendered clip in that chapter only. Check the loop point in a snapshot pair (last frame vs first frame) for a visible jump.
+- Chapter changes: short transition plus a palette or mood shift. Never the same loop in two consecutive chapters or on screen for more than about 60 s.
+- Keep loops inside the video's project folder; do not copy them to the style kit or into another video.
+
 ## Read these before building
 
 Paths under `.agents/skills/`. Read in full, every reel:
