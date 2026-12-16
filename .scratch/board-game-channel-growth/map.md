@@ -17,6 +17,7 @@ A revised `social-studio` skill (SKILL.md + references) that the owner can run n
 
 - [01 Outlier corpus teardown](issues/01-outlier-corpus-teardown.md): 12 YouTube teardowns in `research/01-teardowns/` (see SYNTHESIS.md). Topic beats channel size; specific numbers/completeness in titles; payoff or claim in the first 10 s; repeating mini-format per item; "mistakes"/"ranked" frames. Instagram reel teardowns not done yet.
 - [02 Topic demand outliers](issues/02-topic-demand-outliers.md): 30 outliers and 10 patterns in `research/02-topic-outliers.md`. "Tested on N million games" simulations (YouTube only), "you're playing X wrong" Shorts, "N mistakes"/"do NOT buy", expansion tier lists. Best mixes: expansion x "N mistakes"/"do NOT buy", expansion x tier list, famous game x "playing wrong". Instagram data was thin (no dates/followers).
+- [03 Own data export](issues/03-own-data-export.md): Our data in `social/own-data/SUMMARY.md`. 6.8K Shorts views but 12 subs and 5 returning viewers; reach is non-follower (Shorts feed 86%, IG 94-97%), conversion is the gap. Search is the second source. UNO "playing wrong" is the one piece with real sends.
 
 ## Not yet specified
 
