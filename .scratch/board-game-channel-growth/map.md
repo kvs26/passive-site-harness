@@ -1,0 +1,31 @@
+## Destination
+
+A revised `social-studio` skill (SKILL.md + references) that the owner can run next batch, built from evidence on what makes board-game YouTube videos break out. Target: a path to steady subscriber/follower growth (1K subs on YouTube, matching Instagram growth). YouTube and Instagram are both in scope; shared quality (topic, hook, story, visuals) is the common lever. Best YouTube video so far: 1,600 views.
+
+## Notes
+
+- Domain: board-game YouTube/Instagram channel for whichexpansion.com. Skill under change: `.agents/skills/social-studio/`.
+- Owner view (16 Dec): improving quality on one platform should lift the other. Caution from our own 2026-12-13 data: trivia worked on Instagram only, the how-to worked on YouTube only, so ticket 05 must test what transfers and what is platform-specific.
+- Seed video: https://www.youtube.com/watch?v=oKRJ0kiHHLw (transcript analysed in chat). Its thesis: new channels get matched by *topic* before packaging; copy proven topics/outliers in the niche (weekly one-hour "strategy master sheet" of over-performers), then win on packaging and viewer satisfaction (break niche visual monotony, low cognitive load, unique visuals).
+- Consult: `social-studio` references (`story-craft.md`, `trends.md`, `longform.md`), `yt-research.py`, `research` skill for research tickets, `grilling` + `domain-modeling` for HITL tickets.
+- Plan, don't do: tickets decide; skill edits happen after the map is clear.
+- Line-by-line analysis means: transcript + timestamps, hook, structure beats, retention devices, packaging, per video.
+
+## Decisions so far
+
+<!-- one line per resolved ticket -->
+
+- [01 Outlier corpus teardown](issues/01-outlier-corpus-teardown.md): 12 YouTube teardowns in `research/01-teardowns/` (see SYNTHESIS.md). Topic beats channel size; specific numbers/completeness in titles; payoff or claim in the first 10 s; repeating mini-format per item; "mistakes"/"ranked" frames. Instagram reel teardowns not done yet.
+- [02 Topic demand outliers](issues/02-topic-demand-outliers.md): 30 outliers and 10 patterns in `research/02-topic-outliers.md`. "Tested on N million games" simulations (YouTube only), "you're playing X wrong" Shorts, "N mistakes"/"do NOT buy", expansion tier lists. Best mixes: expansion x "N mistakes"/"do NOT buy", expansion x tier list, famous game x "playing wrong". Instagram data was thin (no dates/followers).
+
+## Not yet specified
+
+- Instagram-specific differences (sends/shares, follow conversion, Explore/search) once the shared rules are known.
+- Subscriber conversion (end screens, series framing, channel page) once winning formats are known.
+- Concrete edits to SKILL.md / references and a weekly workflow (weekly outlier sheet step).
+- Whether the weekly mix (4 reels + 1 long) stays or shifts toward long-form/search.
+
+## Out of scope
+
+- Monetisation/YPP mechanics.
+- Paid guide sales funnel and site changes.
