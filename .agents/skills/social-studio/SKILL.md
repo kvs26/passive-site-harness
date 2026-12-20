@@ -59,7 +59,25 @@ The first long video was too short and thin. Details in `references/longform.md`
 2. **Deeper teaching:** a total newcomer can play after watching; every how-to has an on-screen worked example.
 3. **Several animated looping backgrounds**, one per chapter, themed to the game and chapter, made fresh per video (no stored library, no reuse across videos or parts, to stay safe under YouTube's repetitive-content rule). Recipe in `references/hyperframes-recipe.md`.
 
+## Owner decisions, 2026-12-20 (channel growth map: outlier research, conversion)
+Evidence: `.scratch/board-game-channel-growth/` (tickets 01-06, `research/`). Reach was fine (6.8K Shorts views), conversion was not (12 subs, 5 returning viewers). These **override** any conflicting older rule in this file or the references.
+1. **Topic system:** weekly outlier sheet (`references/trends.md` §2d), angle first, then a famous game. Weekly 5 videos: 1 long-form (alternates how-to with a proven-angle title, then expansion-led; game may differ), 2 famous-game x angle Shorts (Instagram + YouTube Shorts + Pinterest), 1 expansion-led Short (same platforms), 1 trivia reel (Instagram only, series Rules Court). This replaces the 2 trivia + 2 strategy split in the week table.
+2. **Experience:** faceless, same TTS voice, no mascot; series frame (Playing It Wrong, Expansion Verdict, How to Play, Rules Court) in the kicker and title; Shorts 40-60 s and 100-140 words; long-form titles = search phrase + number in a repeatable pattern per series, thumbnail = one claim of at most 4 words, own art, fixed series band; one idea on screen at a time (`reels.md`, `longform.md`).
+3. **Conversion:** payoff first, then a 1.5 s series end-card with our own playlist and the next named episode, one short spoken series line allowed (Instagram card may say "Follow for <series>"); never "like and subscribe"; pinned comment on every Short links to the long-form or playlist; long-form ends with a spoken next-episode line plus end screens; channel page with series banner, featured Short and ordered playlists.
+4. **Measure** (in `results.md`): subscribers per 1K views, returning viewers, end-card/pinned-link clicks where Studio shows them, next-episode views; Instagram follows per 1K reach and sends per reach. Baseline about 1.8 subs per 1K views; no fixed target. A series counts as working only if it beats the baseline across 3+ videos.
+5. **Weekly order:** results review, refresh outlier sheet and pick angle, pick games per slot, write and fact-check scripts **before** voicing, voice and build, package (titles, thumbnails, end-cards, pinned comments), publish long-form first, log results. **Hold this 5-video mix for 4 batches**; then compare subs per 1K views and watch hours by format and shift only if one format clearly leads. Until then change only packaging and topics.
+
 ## The week
+| Slot | Format | Platforms | Day |
+|---|---|---|---|
+| Long-form | (publish first) how to play, or expansion-led (2026-12-20: alternates weekly) | YouTube only | Sun |
+| Famous game x angle Short 1 | 40-60 s | Instagram + YouTube Shorts + Pinterest | Mon |
+| Famous game x angle Short 2 | 40-60 s | Instagram + YouTube Shorts + Pinterest | Wed |
+| Expansion-led Short | 40-60 s | Instagram + YouTube Shorts + Pinterest | Fri |
+| Trivia (Rules Court) | 40-60 s | Instagram only | Sat |
+
+The superseded 2026-12-13 table follows for reference only:
+
 | Slot | Format | Platforms | Day |
 |---|---|---|---|
 | Trivia / history 1 | reel, 40–65 s, famous game | Instagram only | Mon |
@@ -90,8 +108,8 @@ The profile's mix wins if it differs. Slugs: `r1-`, `r2-`, `r3-`, `r4-` for reel
 3. **Preview review:** `preview.html` (optional local page: `node .agents/skills/social-studio/build-preview.mjs <batch-dir>`) plus a short list of open caveats. Loop on edits until approved, then write `post-this.md`.
 
 ## Steps
-1. **Results** → `batches/<prev>/results.md`: a per-post table (views, reach, saves, shares, comments, follows, profile visits; reels add 3-second hold, average watch time, % watched, and a one-line retention-curve reading per `story-craft.md`), follower vs non-follower share, and "what to steer" (3 bullets). Add the post results to `site-gaps.md` rows. Skip if the owner skips.
-2. **Trend radar** → `trends.md`: topics, formats, **hook research, topic demand (YouTube search), competitor channels**. Read `references/trends.md`.
+1. **Results** → `batches/<prev>/results.md`: a per-post table (views, reach, saves, shares, comments, follows, profile visits; reels add 3-second hold, average watch time, % watched, and a one-line retention-curve reading per `story-craft.md`), follower vs non-follower share, the 2026-12-20 conversion metrics (subs per 1K views, returning viewers, end-card/pinned-link clicks, next-episode views, IG follows and sends per reach), and "what to steer" (3 bullets). Add the post results to `site-gaps.md` rows. Skip if the owner skips.
+2. **Trend radar** → `trends.md`: the weekly outlier sheet first (`references/trends.md` §2d), then topics, formats, **hook research, topic demand (YouTube search), competitor channels**. Read `references/trends.md`.
 3. **Pick the 4 games** (+ the launch game): trends, ledger, slot fit, enough checkable material, a mix of weights. **Reel games must be famous** (CATAN, Ticket to Ride, Monopoly, Uno, Codenames and similar), chosen by topic demand; the carousel picks from the Google + Bing top-traffic table in `profile.md` (Dune: Imperium, Aeons End, Dominion, Carcassonne, Spirit Island and the like). **Well-known check for reel games:** read each shortlisted reel game's Instagram tag page (`references/trends.md` §7); a game under 50k posts doesn't get a reel. **A tag count the agent can't read is never guessed or judged by recognisability: ask the owner to look it up in the Instagram app (search > Tags) and reply with the number, at the stop-2 message (or earlier, at kickoff, if the shortlist is known).** Log games with expansions but no site page in `site-gaps.md`.
 4. **Research** → `research/<game>.md`, every fact linked; guide posts cite the free-chapter page. **Always use Playwright (the Playwright MCP browser, `context.newPage()`) to open sources first**: publisher game pages, rulebook PDF links, Instagram tag pages, YouTube pages; curl, fetch_webpage and r.jina.ai are only a fallback when Playwright can't load the page (they often return HTML instead of the PDF, or a login wall). Rules facts come from the publisher's **official rulebook PDF**, not only Wikipedia: on the game's page read the `a[href*=".pdf"]` links, download the PDF and extract the text with macOS JXA/PDFKit (`ObjC.import('Quartz')`, `PDFDocument`, `page.string`). If Playwright hits a Cloudflare or similar checkbox, ask the owner to approve it in the browser, then continue.
 5. **Hooks** → hook sheet in `plan.md`: 8 candidates per post across different mechanisms, claim-first for reels, scored with the reel hook test; the owner sees the top 2 at stop 2. Read `references/hooks.md`.

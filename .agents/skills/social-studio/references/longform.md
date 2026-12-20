@@ -48,9 +48,9 @@ The fixed skeleton above is a floor, not a template. A reviewer must not be able
 6. **Check at the end of writing:** swap the game name in the script; if it still makes sense for another game, rewrite it.
 
 ## YouTube metadata safety (policy: no mass-produced, generic, repetitive content; reviewers check titles, thumbnails, descriptions)
-- **Titles:** search phrase first. Rotate 2-3 styles across the channel ("How to Play X (Under 5 Minutes)", "X Rules You Might Be Getting Wrong", "X Expansion: Is It Worth It?"). Never the same template twice in a row. 5 title options per video in `copy/`. **Exception, multi-part games:** all parts of one game use one fixed pattern, e.g. "How to Play CATAN (Part 1: Setup)", "How to Play CATAN (Part 2: Your Turn)"; the rotation applies between games, not between parts. Parts share a part-number badge on the thumbnail but each has its own main image and colour.
+- **Titles (owner decision 2026-12-20, replaces the rotation and "never the same template twice" rule):** search phrase first plus one specific number or a completeness promise, in one repeatable pattern per series (How to Play, Expansion Verdict; e.g. "How to Play X: Every Rule in 8 Minutes", "X Expansions Ranked: 7 Tested"). Reuse the pattern; vary the script skeleton, own commentary, scene art and description every video. 5 title options per video in `copy/`. **Exception, multi-part games:** all parts of one game use one fixed pattern, e.g. "How to Play CATAN (Part 1: Setup)", "How to Play CATAN (Part 2: Your Turn)"; the rotation applies between games, not between parts. Parts share a part-number badge on the thumbnail but each has its own main image and colour.
 - **Voice:** a TTS voice is not itself a policy problem (the owner will not use their own voice). What protects us is that no two scripts share a skeleton; follow "Script variation" below.
-- **Thumbnails:** shared series frame is fine; main image, colour and wording differ every video. At most 4 big words; readable at 130 px; honest. Check the last 5 uploads' thumbnails before designing; if two look alike, redesign. Also add one cover per part.
+- **Thumbnails (2026-12-20, replaces "colour differs every video"):** one claim of at most 4 big words, one focal image of our own drawn art, no face, a fixed series colour band and series name; the main image and accent colour change per video. Readable at 130 px; honest. Check the last 5 uploads' thumbnails before designing; if two look alike, redesign. Also add one cover per part.
 - **Descriptions:** unique text per video; no copied blocks except the standard footer (site link, disclosure).
 - **Content:** each video has a different angle and facts; our own commentary and analysis; no fake stats or sources.
 - **Playlists:** owner creates them later (one per game for parts, one per series).
@@ -58,6 +58,8 @@ The fixed skeleton above is a floor, not a template. A reviewer must not be able
 
 ## Posting sheet
 `post-this.md` gets a YouTube long-form block: 5 title options, thumbnail file, description with chapters, site link first line, pinned comment, playlist, and the end-screen suggestion (link to the strategy reel's game or the next part).
+
+**Ending and conversion (owner decision 2026-12-20):** payoff first, then one spoken line naming the next episode in the series, then YouTube end screens (next episode + subscribe). No mid-video subscribe ask. Publish the long-form first in the week so each Short's pinned comment can link to it. Alternation: weekly, how-to with a proven-angle title, then expansion-led; the game may differ. Channel page: banner naming the three series, a featured Short of the best series, series playlists in order.
 
 ## Results
 Track per video: impressions, CTR, average view duration and %, returning viewers, subscribers gained, search-term share. Retention curve reading in `results.md`.

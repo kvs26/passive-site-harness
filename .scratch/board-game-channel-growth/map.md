@@ -8,7 +8,7 @@ A revised `social-studio` skill (SKILL.md + references) that the owner can run n
 - Owner view (16 Dec): improving quality on one platform should lift the other. Caution from our own 2026-12-13 data: trivia worked on Instagram only, the how-to worked on YouTube only, so ticket 05 must test what transfers and what is platform-specific.
 - Seed video: https://www.youtube.com/watch?v=oKRJ0kiHHLw (transcript analysed in chat). Its thesis: new channels get matched by *topic* before packaging; copy proven topics/outliers in the niche (weekly one-hour "strategy master sheet" of over-performers), then win on packaging and viewer satisfaction (break niche visual monotony, low cognitive load, unique visuals).
 - Consult: `social-studio` references (`story-craft.md`, `trends.md`, `longform.md`), `yt-research.py`, `research` skill for research tickets, `grilling` + `domain-modeling` for HITL tickets.
-- Plan, don't do: tickets decide; skill edits happen after the map is clear.
+- Plan, don't do (overridden, owner 20 Dec): tickets decide, and once the last ticket is resolved the skill edits to `social-studio` (SKILL.md, `story-craft.md`, `reels.md`, `longform.md`, `hooks.md`, `trends.md`) are done in the same effort from the Decisions so far, without more tickets.
 - Line-by-line analysis means: transcript + timestamps, hook, structure beats, retention devices, packaging, per video.
 
 ## Decisions so far
@@ -21,12 +21,13 @@ A revised `social-studio` skill (SKILL.md + references) that the owner can run n
 
 - [04 Topic selection system](issues/04-topic-selection-system.md): Proven angle x famous game, angle chosen first from a weekly auto-built outlier sheet (skill runs `yt-research.py`, ~5x subs flag). 5 videos: 1 long (alternates weekly: how-to with proven-angle title, then expansion-led; game can differ), 2 famous-game x angle shorts, 1 expansion-led short, 1 trivia (Instagram only).
 
+- [05 Experience and packaging](issues/05-experience-and-packaging.md): Faceless with series frame (Playing It Wrong, Expansion Verdict, How to Play); Shorts 40-60 s and 100-140 words; repeatable number-led long-form titles with a fixed thumbnail frame; one idea on screen at a time, own drawn art.
+
+- [06 Subscriber conversion](issues/06-subscriber-conversion.md): Shorts end-card with series playlist + next episode (short spoken line ok, no "like and subscribe"); pinned comment links to long-form; long-form end screens; track subs per 1K views (baseline ~1.8); Instagram keeps Rules Court, "Follow for <series>" end-card; hold the 5-video mix for 4 batches.
+
 ## Not yet specified
 
-- Instagram-specific differences (sends/shares, follow conversion, Explore/search) once the shared rules are known.
-- Subscriber conversion (end screens, series framing, channel page) once winning formats are known.
-- Concrete edits to SKILL.md / references and a weekly workflow (weekly outlier sheet step).
-- Whether the weekly mix (4 reels + 1 long) stays or shifts toward long-form/search (ticket 04 keeps 5 videos; revisit after first results).
+(Nothing left: the mix question was settled by ticket 06, hold 4 batches then judge.)
 
 ## Out of scope
 

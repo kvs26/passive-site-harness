@@ -2,6 +2,8 @@
 
 A hook opens a gap the viewer must close, and the post pays it off. Write hooks before design.
 
+**Angle first (owner decision 2026-12-20):** the hook is built on a proven angle from the weekly outlier sheet (`trends.md` §2d) applied to a famous game: "You're playing X wrong", "N mistakes" / "do NOT buy", an expansion tier list, or "tested on N million games" (YouTube only). A specific number or the full promise goes in the title and the first 10 s. Name the series in the on-screen kicker (Playing It Wrong, Expansion Verdict, How to Play, Rules Court).
+
 ## 1. Find the hook in the facts
 Mine the researched, sourced facts for the strongest raw element: a **surprise**, the **stakes** (money, table time, a lost game), a **specific number**, a sharp **point of view**, or a **relatable moment** at the table. No strong element means the post is weak. Fix the content, not the hook.
 

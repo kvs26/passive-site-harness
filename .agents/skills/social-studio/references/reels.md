@@ -4,7 +4,9 @@ Every reel has a voice-over. The old silent 10–20 s text reels were too fast t
 
 ## Length (one idea per reel; the idea sets it; never pad)
 
-**Owner decision 2026-12-08: every reel is at least 40 s and at most 75 s; a how-to may run to 90 s** (final mp4, `ffprobe`). This replaces the 2026-12-07 band of 55-120 s. The idea sets the length inside the band; never pad. Still one idea per reel and a claim-first hook in 2 s. Under 40 s means the idea is thin (and our Instagram data shows under 30 s does worst): add a real second example or merge it with a related idea. Over 75 s (90 s how-to) means two ideas: split.
+**Owner decision 2026-12-20 (replaces the 40-75 s band below): every Short is 40-60 s and 100-140 spoken words (a how-to up to 150 words); the final mp4 includes the 1.5 s end-card.** Anything that needs more becomes long-form or two reels. Hook in 2 s unchanged; one re-hook only before a real turn. Reason: retention falls with length (Quacks 68 s = 26% viewed vs UNO 49 s = 57%). The table below is superseded: ignore its 75, 90, 160, 185 and 225 caps.
+
+Older decision (2026-12-08, superseded): every reel is at least 40 s and at most 75 s; a how-to may run to 90 s (final mp4, `ffprobe`). This replaced the 2026-12-07 band of 55-120 s. The idea sets the length inside the band; never pad. Still one idea per reel and a claim-first hook in 2 s. Under 40 s means the idea is thin (and our Instagram data shows under 30 s does worst): add a real second example or merge it with a related idea. Over 75 s (90 s how-to) means two ideas: split.
 
 Background: the 1:08 Quacks Short kept only 24.6% of viewers (2026-12-06); the fix is the opening and the story, not more time. The best-performing board-game Shorts we found run 37-59 s with 94-139 words (`story-craft.md`).
 
@@ -44,7 +46,9 @@ Estimated length = words ÷ 2.5 + 0.4 s per beat pause + tail. Check it before t
 - **A worked example** on an animated board or diagram: one real game situation, move by move. George names each move as it happens on screen.
 - **Something changes every 1.5–3 s.** Re-hook once in the middle, only on reels over about 55 s and only before a real turn ("Here's where it gets strange"). Not every 20 s.
 - **Payoff** cashes the hook's promise with the exact answer, number or result, in the **last line**.
-- **No mandatory CTA** (owner decision 2026-12-08). The payoff is the ending. If a line adds value, use one specific question or send line ("Who at your table does this?") in the caption or last frame. Never "like & follow", never a bait comment ask.
+- **Ending (owner decision 2026-12-20, see `story-craft.md` rule 11):** payoff first, then a 1.5 s series end-card with our own playlist and the next named episode; one short spoken series line is allowed. Never "like & follow", never a bait comment ask. Pin a comment on every YouTube Short with a one-line link to the matching long-form or the series playlist.
+- **Cognitive load (owner decision 2026-12-20):** one idea on screen at a time (one object, one text line of at most 6 words); the picture shows what is said and captions don't repeat the voice word for word; motion only where it carries the point; calm background loops; worked examples change one number per beat and hold the result about 0.5 s; our own drawn art, no box photos or stock footage. Faceless, same TTS voice, no mascot.
+- **Instagram specifics (2026-12-20):** first caption line holds the search keywords (game + angle); 3-5 topic hashtags at most; the cover frame is the thumbnail frame (at most 4 big words, own art); keep "Sent to / because" in the beat table, since sends drive Instagram reach; trivia slot is the series Rules Court.
 - **Loop:** the last line also answers the first line, and the last frame flows back into frame 1, so a replay makes sense.
 - **Sends test:** who would send this to whom, and why? Write it in the beat table; no concrete answer, rethink the angle.
 - **Line jobs:** every spoken line is a grab, a teach or a setup for the payoff (tag it in the beat table). A line with no job is cut.

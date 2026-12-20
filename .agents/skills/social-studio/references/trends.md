@@ -43,6 +43,9 @@ Work only from what you can see and name what you can't (pacing, edit, audio).
 | Mechanism | Evidence | Last seen | Our result when used |
 |---|---|---|---|
 
+## 2d. Weekly outlier sheet (owner decision 2026-12-20)
+The skill builds this itself each batch, before picking games: run `yt-research.py` for board-game Shorts and long videos (`search "board game" --short --days 30`, plus `search "<game> expansion"`, `"playing <game> wrong"`, `"<game> mistakes"` for shortlisted games) and flag **outliers = views at least about 5x the channel's subscriber count**. Write the sheet into `trends.md`: video, channel size, views, angle, length, link. Pick the **angle first** (proven: "playing X wrong", "N mistakes" / "do NOT buy", expansion tier list, "tested on N million games" for YouTube only), then the famous game. Topic beats channel size; copy the proven topic, win on packaging. Evidence: `.scratch/board-game-channel-growth/research/02-topic-outliers.md`.
+
 ## 5. Weekly output
 `sites/board-game-expansion-buyers-guide/social/batches/<id>/trends.md`, one page, about 5 rows. **Every row lands in a post slot or is dropped.**
 
