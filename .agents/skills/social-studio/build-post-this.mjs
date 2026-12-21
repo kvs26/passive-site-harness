@@ -81,6 +81,10 @@ function parse(file, text) {
   if (post.slot === 'trivia' && post.kind === 'reel') {
     // Instagram only: no YouTube or Pinterest rows are built for it
   } else if (post.kind === 'reel' || post.kind === 'longform') {
+    if (post.kind === 'reel') {
+      if (!post.playlist) problems.push(`${file}: missing playlist: (series playlist for the Short)`);
+      if (!post.pinned) problems.push(`${file}: missing Pinned comment: (link to the latest long-form or playlist)`);
+    }
     const opts = (post.yt_title || '').split('||').map(t => t.trim()).filter(Boolean);
     if (opts.length !== 5) problems.push(`${file}: yt_title needs exactly 5 options (found ${opts.length})`);
     for (const t of opts) if (t.length > 100) problems.push(`${file}: a yt_title option is over 100 chars`);
@@ -122,7 +126,7 @@ for (const p of posts) {
     if (!(await exists(mp4))) problems.push(`${p.slug}: ${path.relative(BATCH, mp4)} not rendered`);
     if (p.thumb && !(await exists(path.join(BATCH, 'longform', p.slug, p.thumb)))) problems.push(`${p.slug}: thumbnail longform/${p.slug}/${p.thumb} missing`);
     p.len = (await exists(mp4)) ? duration(mp4) : null;
-    if (p.len && +p.len >= 300) problems.push(`${p.slug}: ${p.len} s is not under 300 s`);
+    if (p.len && (+p.len < 300 || +p.len > 600)) problems.push(`${p.slug}: ${p.len} s is outside the 300-600 s long-form band`);
     p.files = `longform/${p.slug}/${p.slug}.mp4`;
     p.label = `${p.slug} (long-form${p.len ? `, ${p.len} s` : ''})`;
   }
@@ -153,7 +157,7 @@ const ai = posts.filter(p => p.ai_label === 'true');
 const out = [];
 out.push(`# Post this — batch ${id} (${DAY(days[0])} – ${DAY(days.at(-1))})`, '',
   'Open `preview.html` to see every reel and the long-form video. Nothing is posted or scheduled yet.', '',
-  '- **Dates only.** No posting times are set; you pick and test times.',
+  '- **Dates only.** No posting times are set by the agent. Defaults from your own data: Instagram 7:30 pm; YouTube Shorts in the daytime (see profile.md, Posting times). Keep testing.',
   `- **AI-label:** ${ai.length ? `add Meta's AI label to ${ai.map(p => p.slug).join(', ')} (marked ai_label: true).` : 'none (owner decision: graphics are HTML/CSS/SVG and reels are animated, not AI video).'}`,
   `- **Reels have voice and music built in.** Post the MP4 as is; don't add music in the app. ${reels.map(p => `${p.slug.split('-')[0]} ${p.music}`).join(' · ')}`,
   '- **Platforms:** trivia reels = Instagram only. Strategy and launch reels = Instagram + YouTube Shorts + Pinterest. Long-form = YouTube only.',
@@ -180,6 +184,8 @@ for (const p of ytReels) {
   const desc = `${p.caption.replace(/\blink in bio\b\.?/gi, '').trim()}\n\n${p.urlYt}\n\n${p.hashtags} #Shorts`;
   out.push(`| ${DAY(p.date)} | ${cell(p.label)} | reels/${p.slug}/${p.slug}.mp4 | ${titles.replace(/\|/g, '\\|')} | ${cell(desc)} | ${p.urlYt} | ${p.slug}-cover.png |`);
 }
+out.push('', '**Playlist and pinned comment per Short (add the Short to the playlist in Studio; post the comment as the channel, then pin it; paste the real link where it says PASTE):**', '');
+for (const p of ytReels) out.push(`- **${p.slug}** — playlist: ${p.playlist || 'MISSING'}`, '', '  ```', `  ${(p.pinned || 'MISSING').replace(/\n/g, '\n  ')}`, '  ```', '');
 out.push('', '## YouTube long-form (16:9, YouTube only)', '');
 if (!longs.length) out.push('No long-form video this batch.', '');
 for (const p of longs) {

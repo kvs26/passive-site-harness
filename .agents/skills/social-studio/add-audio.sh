@@ -25,9 +25,9 @@ else
     echo "voice ($vl s + $vd s delay) is longer than the video ($d s): lengthen the composition" >&2; exit 1; fi
   ms=$(echo "$vd * 1000 / 1" | bc)
   ffmpeg -v error -y -i "$v" -i "$voice" -ss "$ss" -i "$a" -filter_complex \
-    "[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms},apad,loudnorm=I=-16:TP=-1.5:LRA=11[vo];
+    "[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms},apad,loudnorm=I=-16:TP=-3:LRA=11:linear=true[vo];
      [2:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,volume=$mv_,afade=t=in:d=0.3,afade=t=out:st=$fo:d=1.5[mu];
-     [vo][mu]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89:level=false[out]" \
+     [vo][mu]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89:attack=7:release=100:level=false[out]" \
     -map 0:v:0 -map "[out]" -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -t "$d" -movflags +faststart "$tmp"
 fi
 mv "$tmp" "$v"

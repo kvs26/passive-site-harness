@@ -22,7 +22,7 @@ python3 "$here/gemini_tts.py" "$txt" "$out"
 
 trim="silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
 ffmpeg -v error -y -i "$out/gemini-raw.wav" \
-  -af "aresample=44100,aformat=channel_layouts=mono,$trim,atempo=$speed" "$out/voice.wav"
+  -af "aresample=44100,aformat=channel_layouts=mono,volume=-6dB,highpass=f=80,afftdn=nr=12:nf=-50:tn=1,$trim,atempo=$speed" "$out/voice.wav"
 
 printf "voice.wav %ss (Gemini %s, speed %s, 1 call)\n" \
   "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out/voice.wav")" "${GEMINI_TTS_VOICE:-Charon}" "$speed"

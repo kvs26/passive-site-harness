@@ -11,6 +11,8 @@ YouTube is a first-class channel (owner decision 2026-12-06): the title matters 
 - Passes the stranger test (no unexplained jargon).
 How-to reels: the title is the search phrase ("How To Set Up CATAN (Under 2 Minutes)").
 Studio settings per upload: set the audience to "not made for kids", add the game name as a tag, put the site link in the first line of the description.
+
+Every YouTube Short (strategy, expansion, launch reels) needs `playlist:` (its series playlist) in the front matter and a `Pinned comment:` section in the copy: it points to an already published long-form (never one that is not up yet) and the series playlist, with a "PASTE ... LINK" placeholder the owner fills. Use the latest one while only a few exist; once there are several, rotate different long-forms across the week's Shorts, preferring the one that matches the Short's game or series. `build-post-this.mjs` fails without both.
 Description = the Instagram caption (without "link in bio") plus the site link and `#Shorts`. The posting sheet builds it.
 
 ## Pinterest title (`pin_title` in `copy/<slug>.md`, every post)
