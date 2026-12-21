@@ -67,6 +67,14 @@ Evidence: `.scratch/board-game-channel-growth/` (tickets 01-06, `research/`). Re
 4. **Measure** (in `results.md`): subscribers per 1K views, returning viewers, end-card/pinned-link clicks where Studio shows them, next-episode views; Instagram follows per 1K reach and sends per reach. Baseline about 1.8 subs per 1K views; no fixed target. A series counts as working only if it beats the baseline across 3+ videos.
 5. **Weekly order:** results review, refresh outlier sheet and pick angle, pick games per slot, write and fact-check scripts **before** voicing, voice and build, package (titles, thumbnails, end-cards, pinned comments), publish long-form first, log results. **Hold this 5-video mix for 4 batches**; then compare subs per 1K views and watch hours by format and shift only if one format clearly leads. Until then change only packaging and topics.
 
+## YouTube playlists (owner creates them in Studio; `playlist:` in front matter must match exactly)
+- **Playing It Wrong**: Shorts on rules people get wrong, plus strategy mistakes.
+- **Expansion Verdict**: expansion-led Shorts and expansion-ranking long-form videos.
+- **How to Play**: how-to-play long-form videos (all parts of a game in order).
+- **Rules Court**: trivia series, Instagram only, so no YouTube playlist.
+
+The posting sheet's Shorts table has a Playlist column; long-form shows its playlist too.
+
 ## The week
 | Slot | Format | Platforms | Day |
 |---|---|---|---|

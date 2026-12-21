@@ -178,11 +178,11 @@ for (const p of reels) out.push(`| ${DAY(p.date)} | ${cell(p.label)}${p.launch_g
 out.push('', '**How to post a reel (Meta Business Suite):** Create reel (not Create post, which rejects 9:16) → upload the MP4 → paste caption + hashtags → Thumbnail → Upload image (the `-cover.png`) → leave "Search for audio" empty → Schedule. Phone app: More options → Schedule this reel. Reels have no alt-text field.', '');
 out.push('## YouTube Shorts (strategy and launch reels only; trivia stays on Instagram)', '',
   'Upload the same MP4 as a Short. Pick the first title (the others are backups to test). Description = caption + link + #Shorts. Cover: upload the `-cover.png` as the custom thumbnail in YouTube Studio.', '',
-  '| Date | Reel | File | Title options (first = pick) | Description | Link in description | Cover |', '|---|---|---|---|---|---|---|');
+  '| Date | Reel | File | Playlist | Title options (first = pick) | Description | Link in description | Cover |', '|---|---|---|---|---|---|---|---|');
 for (const p of ytReels) {
   const titles = (p.yt_title || '').split('||').map(t => t.trim()).filter(Boolean).map((t, i) => `${i + 1}. ${t}`).join('<br>');
   const desc = `${p.caption.replace(/\blink in bio\b\.?/gi, '').trim()}\n\n${p.urlYt}\n\n${p.hashtags} #Shorts`;
-  out.push(`| ${DAY(p.date)} | ${cell(p.label)} | reels/${p.slug}/${p.slug}.mp4 | ${titles.replace(/\|/g, '\\|')} | ${cell(desc)} | ${p.urlYt} | ${p.slug}-cover.png |`);
+  out.push(`| ${DAY(p.date)} | ${cell(p.label)} | reels/${p.slug}/${p.slug}.mp4 | ${cell(p.playlist || 'MISSING')} | ${titles.replace(/\|/g, '\\|')} | ${cell(desc)} | ${p.urlYt} | ${p.slug}-cover.png |`);
 }
 out.push('', '**Playlist and pinned comment per Short (add the Short to the playlist in Studio; post the comment as the channel, then pin it; paste the real link where it says PASTE):**', '');
 for (const p of ytReels) out.push(`- **${p.slug}** — playlist: ${p.playlist || 'MISSING'}`, '', '  ```', `  ${(p.pinned || 'MISSING').replace(/\n/g, '\n  ')}`, '  ```', '');
